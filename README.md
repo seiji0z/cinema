@@ -1,2 +1,2 @@
 # cinema
-Redesigning the UI/UX experience of SM Cinema's website.
+Redesigning the UI/UX of SM Cinema's website.
