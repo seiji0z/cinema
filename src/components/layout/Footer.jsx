@@ -8,7 +8,7 @@ export function Footer() {
       <PageContainer className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         {/* Left branding & tagline */}
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
-          <span className="font-bold tracking-widest text-fg uppercase text-sm">
+          <span className="text-fg uppercase text-sm">
             SM CINEMA
           </span>
           <span className="hidden sm:inline text-line" aria-hidden="true">

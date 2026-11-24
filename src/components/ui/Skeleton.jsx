@@ -36,20 +36,20 @@ export function SkeletonText({ lines = 3, className }) {
 /**
  * Movie poster grid skeleton (2/3 aspect ratio posters)
  */
-export function PosterGridSkeleton({ count = 8, className }) {
+export function PosterGridSkeleton({ count = 12, className }) {
   return (
     <div
       className={cn(
-        "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6",
+        "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4",
         className
       )}
       aria-label="Loading movies"
     >
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="flex flex-col gap-2">
+        <div key={i} className="flex flex-col gap-3">
           <Skeleton className="w-full aspect-[2/3] rounded-control" />
           <Skeleton className="h-4 w-4/5" />
-          <Skeleton className="h-3 w-1/2" />
+          <Skeleton className="h-11 w-full rounded-control" />
         </div>
       ))}
     </div>

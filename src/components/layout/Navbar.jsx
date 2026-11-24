@@ -42,10 +42,13 @@ export function Navbar() {
           className="flex items-center gap-2.5 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1"
           aria-label="SM Cinema Home"
         >
-          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-fg text-xs tracking-tighter shadow-sm select-none">
-            SM
-          </div>
-          <span className="font-bold tracking-widest text-base text-fg uppercase select-none">
+          <img
+            src="/sm.svg"
+            alt=""
+            aria-hidden="true"
+            className="w-8 h-8 object-contain select-none shrink-0"
+          />
+          <span className="text-base text-fg uppercase select-none">
             Cinema
           </span>
         </Link>

@@ -1,7 +1,17 @@
 import React from "react";
 import { Film } from "lucide-react";
+import { Button } from "./Button.jsx";
 import { cn } from "@/lib/cn.js";
 
+/**
+ * @param {{
+ *   icon?: React.ElementType,
+ *   title?: string,
+ *   description?: string,
+ *   action?: React.ReactNode | { label: string, onClick: () => void },
+ *   className?: string
+ * }} props
+ */
 export function EmptyState({
   icon: Icon = Film,
   title = "No results found",
@@ -9,6 +19,19 @@ export function EmptyState({
   action,
   className,
 }) {
+  const renderAction = () => {
+    if (!action) return null;
+    if (React.isValidElement(action)) return action;
+    if (typeof action === "object" && action.label && action.onClick) {
+      return (
+        <Button variant="secondary" size="md" onClick={action.onClick}>
+          {action.label}
+        </Button>
+      );
+    }
+    return action;
+  };
+
   return (
     <div
       className={cn(
@@ -28,7 +51,7 @@ export function EmptyState({
         </p>
       )}
 
-      {action && <div className="mt-2">{action}</div>}
+      {action && <div className="mt-2">{renderAction()}</div>}
     </div>
   );
 }

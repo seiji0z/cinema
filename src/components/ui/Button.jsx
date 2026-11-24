@@ -10,9 +10,9 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: "h-9 px-3 text-xs gap-1.5",
-  md: "h-11 px-4 text-sm gap-2 min-h-[44px] min-w-[44px]",
-  lg: "h-[52px] px-6 text-base font-semibold gap-2.5",
+  sm: "h-9 px-7 text-xs gap-1.5",
+  md: "h-11 px-8 text-sm gap-2 min-h-[44px] min-w-[44px]",
+  lg: "h-[52px] px-8 text-base font-semibold gap-2.5",
 };
 
 export const Button = React.forwardRef(function Button(

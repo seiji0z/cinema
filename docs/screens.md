@@ -3,7 +3,7 @@
 | Route | Figma Screen Name | Layout / Template | Status |
 |---|---|---|---|
 | `/` | Redirect (`/movies`) | RootLayout | Redirect configured |
-| `/movies` | Movies List / Browse | RootLayout | Layout ready, placeholder |
+| `/movies` | Movies List / Browse | RootLayout | Implemented |
 | `/movies/:movieId/book/cinema` | Booking: Select Cinema (Step 1) | RootLayout > BookingLayout (BookingGrid) | Layout ready, placeholder |
 | `/movies/:movieId/book/showtime` | Booking: Select Showtime (Step 2) | RootLayout > BookingLayout (BookingGrid) | Guarded (`cinema`), placeholder |
 | `/movies/:movieId/book/seats` | Booking: 2D Seat Selection (Step 3) | RootLayout > BookingLayout (BookingGrid) | Guarded (`showtime`), placeholder |
