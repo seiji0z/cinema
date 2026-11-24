@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import RootLayout from "@/components/layout/RootLayout.jsx";
 import BookingLayout from "@/components/layout/BookingLayout.jsx";
 import AuthLayout from "@/components/layout/AuthLayout.jsx";
+import RequireBookingStep from "@/features/booking/guards/RequireBookingStep.jsx";
 
 const devRoutes = import.meta.env.DEV
   ? [
@@ -10,6 +11,15 @@ const devRoutes = import.meta.env.DEV
         lazy: async () => {
           const { default: Component } = await import(
             "@/pages/DevUiGalleryPage.jsx"
+          );
+          return { Component };
+        },
+      },
+      {
+        path: "dev/api",
+        lazy: async () => {
+          const { default: Component } = await import(
+            "@/pages/DevApiPage.jsx"
           );
           return { Component };
         },
@@ -49,40 +59,55 @@ export const router = createBrowserRouter([
             },
           },
           {
-            path: "showtime",
-            lazy: async () => {
-              const { default: Component } = await import(
-                "@/features/booking/pages/ShowtimeStepPage.jsx"
-              );
-              return { Component };
-            },
+            element: <RequireBookingStep requires="cinema" />,
+            children: [
+              {
+                path: "showtime",
+                lazy: async () => {
+                  const { default: Component } = await import(
+                    "@/features/booking/pages/ShowtimeStepPage.jsx"
+                  );
+                  return { Component };
+                },
+              },
+            ],
           },
           {
-            path: "seats",
-            lazy: async () => {
-              const { default: Component } = await import(
-                "@/features/booking/pages/SeatsStepPage.jsx"
-              );
-              return { Component };
-            },
+            element: <RequireBookingStep requires="showtime" />,
+            children: [
+              {
+                path: "seats",
+                lazy: async () => {
+                  const { default: Component } = await import(
+                    "@/features/booking/pages/SeatsStepPage.jsx"
+                  );
+                  return { Component };
+                },
+              },
+              {
+                path: "seats/immersive",
+                lazy: async () => {
+                  const { default: Component } = await import(
+                    "@/features/immersive/pages/ImmersiveStepPage.jsx"
+                  );
+                  return { Component };
+                },
+              },
+            ],
           },
           {
-            path: "seats/immersive",
-            lazy: async () => {
-              const { default: Component } = await import(
-                "@/features/immersive/pages/ImmersiveStepPage.jsx"
-              );
-              return { Component };
-            },
-          },
-          {
-            path: "payment",
-            lazy: async () => {
-              const { default: Component } = await import(
-                "@/features/booking/pages/PaymentPage.jsx"
-              );
-              return { Component };
-            },
+            element: <RequireBookingStep requires="seats" />,
+            children: [
+              {
+                path: "payment",
+                lazy: async () => {
+                  const { default: Component } = await import(
+                    "@/features/booking/pages/PaymentPage.jsx"
+                  );
+                  return { Component };
+                },
+              },
+            ],
           },
         ],
       },

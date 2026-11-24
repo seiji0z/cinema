@@ -1,0 +1,38 @@
+[
+  {
+    "id": "imax",
+    "name": "IMAX",
+    "eyebrow": "01 / IMMERSIVE SCALE",
+    "tagline": "See more. Feel everything.",
+    "description": "Curved floor-to-ceiling screens, dual-laser projection, and multi-channel uncompressed sound that places you right inside the heart of the action.",
+    "featureTags": ["EXPANSIVE SCREEN", "LASER PROJECTION", "PRECISION SOUND"],
+    "imageUrl": "/assets/mock/experiences/imax.jpg"
+  },
+  {
+    "id": "screenx",
+    "name": "ScreenX",
+    "eyebrow": "02 / BEYOND THE FRAME",
+    "tagline": "The story doesn't stop at the screen.",
+    "description": "A revolutionary 270-degree panoramic cinema environment expanding selected feature scenes across auditorium side walls for unprecedented peripheral immersion.",
+    "featureTags": ["270-DEGREE PANORAMA", "THREE-SCREEN PROJECTION", "PERIPHERAL VISION"],
+    "imageUrl": "/assets/mock/experiences/screenx.jpg"
+  },
+  {
+    "id": "directors-club",
+    "name": "Director's Club",
+    "eyebrow": "03 / THE ART OF COMFORT",
+    "tagline": "Your seat. Your sanctuary.",
+    "description": "Premium cinema luxury featuring deep plush leather recliners, in-seat call button butler service, and complimentary freshly popped popcorn delivered directly to your side table.",
+    "featureTags": ["LEATHER RECLINERS", "BUTLER SERVICE", "COMPLIMENTARY POPCORN"],
+    "imageUrl": "/assets/mock/experiences/directors-club.jpg"
+  },
+  {
+    "id": "regular",
+    "name": "Regular Cinemas",
+    "eyebrow": "04 / CINEMATIC ESSENTIALS",
+    "tagline": "Everyday magic on the big screen.",
+    "description": "Crystal-clear digital projection and powerful surround sound bringing timeless storytelling alive across our nationwide network of neighborhood screens.",
+    "featureTags": ["DIGITAL PROJECTION", "SURROUND SOUND", "COMFORT SEATING"],
+    "imageUrl": "/assets/mock/experiences/regular.jpg"
+  }
+]

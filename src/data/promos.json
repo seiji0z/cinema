@@ -1,0 +1,14 @@
+[
+  {
+    "code": "MOVIENIGHT",
+    "type": "percent",
+    "value": 10,
+    "description": "10% off your entire booking"
+  },
+  {
+    "code": "STUDENT",
+    "type": "flat",
+    "value": 50,
+    "description": "₱50 off student discount"
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "categories": [
+    { "id": "tickets-booking", "name": "Tickets & Booking" },
+    { "id": "payments", "name": "Payments & Security" },
+    { "id": "membership", "name": "Membership & Rewards" },
+    { "id": "cinema-visit", "name": "Cinema Visit" },
+    { "id": "refunds", "name": "Refunds" },
+    { "id": "corporate-groups", "name": "Corporate & Groups" }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "category": "tickets-booking",
+      "question": "How do I book tickets online?",
+      "answer": "Select your movie, choose your preferred cinema branch, pick an available date and showtime, and select your seats on our interactive map. Complete mock payment via credit/debit card, GCash, or Maya. Your digital confirmation QR code arrives immediately by email and is always accessible in My Tickets."
+    },
+    {
+      "id": "faq-2",
+      "category": "tickets-booking",
+      "question": "Can I change or cancel my booking?",
+      "answer": "Online bookings cannot be directly cancelled once payment is processed. However, you can change your schedule or rebook at the cinema ticket booth at least 2 hours before the movie's scheduled start time, subject to seat availability."
+    },
+    {
+      "id": "faq-3",
+      "category": "payments",
+      "question": "What payment methods are accepted?",
+      "answer": "We accept major credit and debit cards (Visa, Mastercard), as well as popular Philippine e-wallets including GCash and Maya. All transactions are securely processed without additional convenience fees."
+    },
+    {
+      "id": "faq-4",
+      "category": "membership",
+      "question": "How do I earn and redeem membership points?",
+      "answer": "Link your SMAC card during sign up or provide your registered mobile number during booking. You earn points on every movie ticket and concession purchase, which can be redeemed for discounts and free screenings at all SM Cinema locations."
+    },
+    {
+      "id": "faq-5",
+      "category": "cinema-visit",
+      "question": "Are outside food and drinks allowed inside the cinema?",
+      "answer": "Snacks and beverages purchased inside the mall are generally permitted, provided they are not excessively aromatic or hot-souped. We offer a full range of popcorn, beverages, and cinema treats at our Snack Time concessions."
+    },
+    {
+      "id": "faq-6",
+      "category": "tickets-booking",
+      "question": "How many seats can I book in a single transaction?",
+      "answer": "To ensure fair availability for all cinema patrons, you may book up to 8 seats per single booking flow."
+    },
+    {
+      "id": "faq-7",
+      "category": "tickets-booking",
+      "question": "How do I enter the cinema using my digital e-ticket?",
+      "answer": "Present the digital QR code from your confirmation screen or the My Tickets section to our cinema usher at the auditorium entrance. No paper printouts are required."
+    },
+    {
+      "id": "faq-8",
+      "category": "payments",
+      "question": "Is my credit card information stored?",
+      "answer": "No. In this prototype, credit card details are never saved or retained. Only the card brand and last four digits are referenced on your booking receipt."
+    },
+    {
+      "id": "faq-9",
+      "category": "cinema-visit",
+      "question": "What are the movie rating age restrictions?",
+      "answer": "SM Cinema strictly complies with MTRCB guidelines: G (General Audience), PG (Parental Guidance for children below 13), R-13 (Strictly 13 years old and above), R-16 (16 and above), and R-18 (Strictly 18 and above). Valid photo IDs may be inspected upon entry."
+    },
+    {
+      "id": "faq-10",
+      "category": "refunds",
+      "question": "What happens if a screening is cancelled due to technical issues or typhoons?",
+      "answer": "In the rare event of a screening cancellation, affected patrons receive full credit passes or alternative showtimes rebooked directly at the cinema guest services desk."
+    },
+    {
+      "id": "faq-11",
+      "category": "membership",
+      "question": "What special privileges come with Director's Club screenings?",
+      "answer": "Director's Club tickets include automatic complimentary popcorn refills, plush motorized leather recliners, and in-theater butler service accessible with your side table call button."
+    },
+    {
+      "id": "faq-12",
+      "category": "corporate-groups",
+      "question": "Can I arrange block screenings or private auditorium rentals?",
+      "answer": "Yes. Corporate screenings, product launches, school outings, and private theater rentals can be arranged through our SM Cinema Corporate Sales team at sales@smcinema.com."
+    },
+    {
+      "id": "faq-13",
+      "category": "cinema-visit",
+      "question": "Are theaters wheelchair accessible?",
+      "answer": "Yes. Every SM Cinema branch features dedicated wheelchair spaces with companion seating in row A or accessible cross-aisle platforms."
+    },
+    {
+      "id": "faq-14",
+      "category": "tickets-booking",
+      "question": "How far in advance can I book tickets?",
+      "answer": "Regular weekly schedules are available for booking 7 days in advance. Major blockbuster advance selling releases may open weeks prior to premiere."
+    },
+    {
+      "id": "faq-15",
+      "category": "payments",
+      "question": "Can I use promo codes online?",
+      "answer": "Yes. Enter your promo code (e.g. MOVIENIGHT or STUDENT) during checkout in the Payment step to receive instant discounts on eligible tickets."
+    }
+  ]
+}

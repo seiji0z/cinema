@@ -1,0 +1,429 @@
+[
+  {
+    "id": "sm-aura-premier",
+    "name": "SM Aura Premier",
+    "area": "Taguig",
+    "address": "26th Street corner McKinley Parkway, Bonifacio Global City, Taguig",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.5467,
+    "lng": 121.0543,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX Theatre", "type": "imax" },
+      { "id": "dc-1", "name": "Director's Club 1", "type": "directors-club" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "club-kid",
+      "enhypen-vr-concert-destiny",
+      "how-to-rob-a-bank",
+      "possession-of-daphne",
+      "qcinema-big-little-things"
+    ]
+  },
+  {
+    "id": "light-residences",
+    "name": "SM Light Mall",
+    "area": "Mandaluyong",
+    "address": "EDSA corner Madison St., Brgy. Barangka Ilaya, Mandaluyong City",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.5739,
+    "lng": 121.0483,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "pee-mak",
+      "how-to-rob-a-bank",
+      "qcinema-angh"
+    ]
+  },
+  {
+    "id": "sm-city-muntinlupa",
+    "name": "SM Center Muntinlupa",
+    "area": "Muntinlupa",
+    "address": "National Road, Brgy. Tunasan, Muntinlupa City",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.3792,
+    "lng": 121.0456,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "godzilla-minus-zero",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "pee-mak",
+      "possession-of-daphne"
+    ]
+  },
+  {
+    "id": "sm-city-sangandaan",
+    "name": "SM Center Sangandaan",
+    "area": "Caloocan",
+    "address": "Marcelo H. Del Pilar St. corner Samson Rd., Sangandaan, Caloocan",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.6565,
+    "lng": 120.9702,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "club-kid",
+      "crayon-shinchan-yokai-vacation",
+      "how-to-rob-a-bank",
+      "pee-mak",
+      "qcinema-big-little-things"
+    ]
+  },
+  {
+    "id": "sm-city-angono",
+    "name": "SM Center Angono",
+    "area": "Angono",
+    "address": "Manila East Road, Brgy. San Isidro, Angono, Rizal",
+    "region": "Luzon",
+    "isMetroManila": false,
+    "lat": 14.5264,
+    "lng": 121.1578,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "godzilla-minus-zero",
+      "detective-conan-ultra-30",
+      "how-to-rob-a-bank",
+      "possession-of-daphne"
+    ]
+  },
+  {
+    "id": "sm-city-pulilan",
+    "name": "SM Center Pulilan",
+    "area": "Pulilan",
+    "address": "Doña Remedios Trinidad Hwy, Brgy. Santo Cristo, Pulilan, Bulacan",
+    "region": "Luzon",
+    "isMetroManila": false,
+    "lat": 14.9082,
+    "lng": 120.8665,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "godzilla-minus-zero",
+      "crayon-shinchan-yokai-vacation",
+      "pee-mak",
+      "qcinema-angh"
+    ]
+  },
+  {
+    "id": "sm-city-baguio",
+    "name": "SM City Baguio",
+    "area": "Baguio",
+    "address": "Luneta Hill, Upper Session Rd, Baguio City, Benguet",
+    "region": "Luzon",
+    "isMetroManila": false,
+    "lat": 16.4087,
+    "lng": 120.5985,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "2-valid-ids"
+    ]
+  },
+  {
+    "id": "sm-mall-of-asia",
+    "name": "SM Mall of Asia",
+    "area": "Pasay",
+    "address": "J.W. Diokno Boulevard, Mall of Asia Complex, Pasay City",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.5353,
+    "lng": 120.9822,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX with Laser", "type": "imax" },
+      { "id": "screenx-1", "name": "ScreenX Auditorium", "type": "screenx" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "enhypen-vr-concert-destiny",
+      "club-kid",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "how-to-rob-a-bank",
+      "pee-mak",
+      "possession-of-daphne",
+      "qcinema-angh",
+      "qcinema-big-little-things"
+    ]
+  },
+  {
+    "id": "sm-megamall",
+    "name": "SM Megamall",
+    "area": "Mandaluyong",
+    "address": "EDSA corner Doña Julia Vargas Ave., Ortigas Center, Mandaluyong City",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.5843,
+    "lng": 121.0567,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX Theatre", "type": "imax" },
+      { "id": "dc-1", "name": "Director's Club 1", "type": "directors-club" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "club-kid",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "enhypen-vr-concert-destiny",
+      "how-to-rob-a-bank",
+      "pee-mak",
+      "possession-of-daphne",
+      "qcinema-big-little-things"
+    ]
+  },
+  {
+    "id": "sm-city-north-edsa",
+    "name": "SM City North EDSA",
+    "area": "Quezon City",
+    "address": "North Avenue corner EDSA, Quezon City",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.6558,
+    "lng": 121.0305,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX Theatre", "type": "imax" },
+      { "id": "dc-1", "name": "Director's Club", "type": "directors-club" }
+    ],
+    "movieIds": [
+      "2-valid-ids",
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "enhypen-vr-concert-destiny",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "how-to-rob-a-bank",
+      "pee-mak",
+      "possession-of-daphne",
+      "qcinema-angh"
+    ]
+  },
+  {
+    "id": "sm-city-clark",
+    "name": "SM City Clark",
+    "area": "Angeles",
+    "address": "Manuel A. Roxas Hwy, Clark Freeport Zone, Angeles, Pampanga",
+    "region": "Luzon",
+    "isMetroManila": false,
+    "lat": 15.1706,
+    "lng": 120.5794,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX Theatre", "type": "imax" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "club-kid",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "how-to-rob-a-bank",
+      "pee-mak"
+    ]
+  },
+  {
+    "id": "sm-city-cebu",
+    "name": "SM City Cebu",
+    "area": "Cebu City",
+    "address": "North Reclamation Area, Cebu City, Cebu",
+    "region": "Visayas",
+    "isMetroManila": false,
+    "lat": 10.3117,
+    "lng": 123.9184,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX Theatre", "type": "imax" },
+      { "id": "dc-1", "name": "Director's Club", "type": "directors-club" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "enhypen-vr-concert-destiny",
+      "club-kid",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "pee-mak",
+      "possession-of-daphne",
+      "qcinema-big-little-things"
+    ]
+  },
+  {
+    "id": "sm-city-iloilo",
+    "name": "SM City Iloilo",
+    "area": "Iloilo City",
+    "address": "Benigno Aquino Jr. Ave., Mandurriao, Iloilo City",
+    "region": "Visayas",
+    "isMetroManila": false,
+    "lat": 10.7142,
+    "lng": 122.5489,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX Theatre", "type": "imax" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "club-kid",
+      "how-to-rob-a-bank",
+      "pee-mak",
+      "possession-of-daphne",
+      "qcinema-angh"
+    ]
+  },
+  {
+    "id": "sm-city-lanang",
+    "name": "SM Lanang Premier",
+    "area": "Davao City",
+    "address": "J.P. Laurel Ave, Lanang, Davao City, Davao del Sur",
+    "region": "Mindanao",
+    "isMetroManila": false,
+    "lat": 7.0988,
+    "lng": 125.6325,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" },
+      { "id": "imax-1", "name": "IMAX Theatre", "type": "imax" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "enhypen-vr-concert-destiny",
+      "detective-conan-ultra-30",
+      "how-to-rob-a-bank",
+      "possession-of-daphne",
+      "qcinema-big-little-things"
+    ]
+  },
+  {
+    "id": "sm-city-puerto-princesa",
+    "name": "SM City Puerto Princesa",
+    "area": "Puerto Princesa",
+    "address": "Malvar Road corner Lacao St., Puerto Princesa, Palawan",
+    "region": "Luzon",
+    "isMetroManila": false,
+    "lat": 9.7439,
+    "lng": 118.7397,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "club-kid",
+      "crayon-shinchan-yokai-vacation",
+      "how-to-rob-a-bank",
+      "pee-mak",
+      "qcinema-angh"
+    ]
+  },
+  {
+    "id": "sm-city-cagayan-de-oro",
+    "name": "SM City CDO Downtown",
+    "area": "Cagayan de Oro",
+    "address": "Claro M. Recto Ave. corner Osmeña St., Cagayan de Oro, Misamis Oriental",
+    "region": "Mindanao",
+    "isMetroManila": false,
+    "lat": 8.4878,
+    "lng": 124.6543,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "detective-conan-ultra-30",
+      "how-to-rob-a-bank",
+      "pee-mak",
+      "possession-of-daphne"
+    ]
+  },
+  {
+    "id": "sm-city-fairview",
+    "name": "SM City Fairview",
+    "area": "Quezon City",
+    "address": "Quirino Highway corner Regalado Ave., Novaliches, Quezon City",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.7337,
+    "lng": 121.0583,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "club-kid",
+      "crayon-shinchan-yokai-vacation",
+      "detective-conan-ultra-30",
+      "enhypen-vr-concert-destiny",
+      "pee-mak",
+      "qcinema-big-little-things"
+    ]
+  },
+  {
+    "id": "sm-southmall",
+    "name": "SM Southmall",
+    "area": "Las Piñas",
+    "address": "Alabang-Zapote Road, Almanza Uno, Las Piñas City",
+    "region": "Luzon",
+    "isMetroManila": true,
+    "lat": 14.4338,
+    "lng": 121.0116,
+    "halls": [
+      { "id": "cinema-1", "name": "Cinema 1", "type": "standard-2d" },
+      { "id": "cinema-2", "name": "Cinema 2", "type": "standard-2d" }
+    ],
+    "movieIds": [
+      "godzilla-minus-zero",
+      "bts-world-tour-arirang",
+      "crayon-shinchan-yokai-vacation",
+      "how-to-rob-a-bank",
+      "possession-of-daphne",
+      "qcinema-angh"
+    ]
+  }
+]
