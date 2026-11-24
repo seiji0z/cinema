@@ -2,16 +2,16 @@
 
 Checklist of UX laws applied throughout the SM Cinema redesign prototype.
 
-| UX Law | Description & Rationale | Where Applied | Status |
+| UX Law | Description & Rationale | Where Applied (Phase 2) | Status |
 |---|---|---|---|
-| **Doherty Threshold** | Keep response times under 400ms using skeleton screens and optimistic UI to maintain user engagement. | | |
-| **Hick's Law** | Minimize cognitive load by limiting choices per step (one primary decision per booking step, filter chips). | | |
-| **Miller's Law / Chunking** | Organize complex flows and information into bite-sized, digestible chunks (stepper, grouped forms). | | |
-| **Goal-Gradient Effect & Zeigarnik** | Increase motivation by showing clear progress in the stepper and resuming progress after refresh. | | |
-| **Fitts's Law** | Ensure interactive targets are adequately sized (minimum 44px) and primary CTAs are prominent and easily reachable. | | |
-| **Jakob's Law** | Align design with established mental models for cinema booking (conventional seat maps, calendar strips). | | |
-| **Tesler's Law** | Absorb complexity through automated sorting, geolocation fallback, and sensible defaults. | | |
-| **Von Restorff Effect** | Distinguish critical items (selected seats, "Few seats left" warning indicators) through visual contrast. | | |
-| **Peak-End Rule** | Design a memorable and rewarding confirmation experience (prominent QR code, calendar export). | | |
-| **Postel's Law** | Be liberal in what you accept (forgiving inputs for phone numbers, credit card formatting, fuzzy search). | | |
-| **Aesthetic-Usability Effect** | Enhance perceived ease of use with consistent design tokens, dark theme aesthetics, and an 8px spacing grid. | | |
+| **Doherty Threshold** | Keep perceived response under 400ms using skeleton screens and optimistic UI. | `src/components/ui/Skeleton.jsx`: Base shimmer animation + 7 layout-matching presets (`SkeletonText`, `PosterGridSkeleton`, `CardListSkeleton`, `ShowtimeGroupSkeleton`, `SeatMapSkeleton`, `SummarySkeleton`, `MapSkeleton`) designed to prevent Cumulative Layout Shift (CLS). | In Progress (Phase 2) |
+| **Hick's Law** | Minimize cognitive load by limiting choices per step. | `src/components/ui/Chip.jsx` & `ChipGroup`: Filter pills for simple category toggles.<br>`src/components/layout/Stepper.jsx`: Isolates booking into one primary decision per step. | In Progress (Phase 2) |
+| **Miller's Law / Chunking** | Organize complex flows and information into bite-sized, digestible chunks. | `src/components/layout/Stepper.jsx`: Chunks the booking flow into exactly 4 distinct steps.<br>`src/components/ui/Accordion.jsx`: Chunks FAQs into single-expandable accordions with consistent +/− iconography. | In Progress (Phase 2) |
+| **Goal-Gradient Effect & Zeigarnik** | Increase motivation by showing clear progress and step resumption. | `src/components/layout/Stepper.jsx`: Visible 4-step progress, completion checkmarks, mobile progress bar, and clickable navigation links to completed prior steps. | In Progress (Phase 2) |
+| **Fitts's Law** | Ensure interactive targets are adequately sized and reachable. | `src/components/ui/Button.jsx`: `md` variant enforces a 44px min touch target; `lg` variant (52px) for primary conversions (Sign In, Pay).<br>`src/components/layout/BookingGrid.jsx`: Sticky summary aside ensures primary CTA remains in thumb/scroll reach. | In Progress (Phase 2) |
+| **Jakob's Law** | Align design with established mental models for web apps. | `src/components/layout/Navbar.jsx`: Conventional sticky header (logo left, links center, CTA right, mobile drawer).<br>`src/components/layout/Footer.jsx`: Conventional slim footer with help center link.<br>`src/components/ui/Checkbox.jsx` & `Input.jsx`: Standard accessible form controls. | In Progress (Phase 2) |
+| **Tesler's Law** | Absorb complexity through automated logic and sensible defaults. | `src/components/layout/BookingLayout.jsx`: Automatically derives current step number, back destination URL, and completed step links from the active route without manual state boilerplate. | In Progress (Phase 2) |
+| **Von Restorff Effect** | Distinguish critical items through visual contrast. | `src/components/ui/Badge.jsx`: Warning tokens for `seats-left`, success for `available`.<br>`src/components/ui/Chip.jsx`: Primary background highlight when selected.<br>`src/components/layout/Stepper.jsx`: Primary ring highlight on active step. | In Progress (Phase 2) |
+| **Peak-End Rule** | Design a memorable and rewarding ending to user flows. | `src/components/layout/Stepper.jsx` with `allComplete`: Celebratory all-checked state for confirmation and e-ticket screens. | In Progress (Phase 2) |
+| **Postel's Law** | Be liberal in what you accept (forgiving inputs). | `src/components/ui/Input.jsx`: Designed with flexible `leftSlot` (+63 country code) and `rightSlot` (password show/hide toggle). Full formatting masks to be wired in subsequent data phases. | Planned / Prepared |
+| **Aesthetic-Usability Effect** | Enhance perceived ease of use with consistent tokens and motion. | `src/styles/theme.css`: Dark palette (`canvas`, `surface`, `line`, `primary`, `accent`), 8px control radius, visible `:focus-visible` ring on all interactive elements, and `prefers-reduced-motion` compliance. | Applied (Phase 2) |

@@ -3,6 +3,20 @@ import RootLayout from "@/components/layout/RootLayout.jsx";
 import BookingLayout from "@/components/layout/BookingLayout.jsx";
 import AuthLayout from "@/components/layout/AuthLayout.jsx";
 
+const devRoutes = import.meta.env.DEV
+  ? [
+      {
+        path: "dev/ui",
+        lazy: async () => {
+          const { default: Component } = await import(
+            "@/pages/DevUiGalleryPage.jsx"
+          );
+          return { Component };
+        },
+      },
+    ]
+  : [];
+
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -135,6 +149,7 @@ export const router = createBrowserRouter([
           return { Component };
         },
       },
+      ...devRoutes,
     ],
   },
   {
