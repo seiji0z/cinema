@@ -259,7 +259,7 @@ export default function MoviesPage() {
         )}
 
         {!loading && !error && filtered.length > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5 lg:gap-6">
             {filtered.map((movie) => (
               <MoviePosterCard key={movie.id} movie={movie} />
             ))}

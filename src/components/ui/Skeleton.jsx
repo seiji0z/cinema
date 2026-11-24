@@ -40,7 +40,7 @@ export function PosterGridSkeleton({ count = 12, className }) {
   return (
     <div
       className={cn(
-        "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4",
+        "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5 lg:gap-6",
         className
       )}
       aria-label="Loading movies"
