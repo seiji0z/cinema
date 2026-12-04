@@ -43,12 +43,12 @@ export const Checkbox = React.forwardRef(function Checkbox(
           className={cn(
             "w-5 h-5 rounded-control border border-line bg-surface flex items-center justify-center transition-colors",
             "group-hover:border-fg-subtle",
-            "peer-checked:bg-primary peer-checked:border-primary",
+            "peer-checked:bg-primary peer-checked:border-primary peer-checked:[&_svg]:opacity-100",
             "peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-canvas"
           )}
         >
           <Check
-            className="w-3.5 h-3.5 text-fg stroke-[3] opacity-0 peer-checked:opacity-100 transition-opacity"
+            className="w-3.5 h-3.5 text-fg stroke-[3] opacity-0 transition-opacity"
             aria-hidden="true"
           />
         </div>
