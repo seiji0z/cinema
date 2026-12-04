@@ -53,7 +53,22 @@ const MONTH_NAMES = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
+const FULL_MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
 const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const FULL_WEEKDAY_NAMES = [
+  "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
+];
+
+function parseLocalISODate(isoDate) {
+  if (!isoDate || typeof isoDate !== "string") return null;
+  const parts = isoDate.split("-").map((p) => parseInt(p, 10));
+  if (parts.length !== 3 || parts.some(isNaN)) return null;
+  const [year, month, day] = parts;
+  return new Date(year, month - 1, day);
+}
 
 /**
  * Formats an ISO date string "YYYY-MM-DD" as local date "Fri, 19 Jun 2026".
@@ -62,16 +77,33 @@ const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
  * @returns {string}
  */
 export function formatLongDate(isoDate) {
-  if (!isoDate || typeof isoDate !== "string") return "";
-  const parts = isoDate.split("-").map((p) => parseInt(p, 10));
-  if (parts.length !== 3 || parts.some(isNaN)) return isoDate;
-
-  const [year, month, day] = parts;
-  const date = new Date(year, month - 1, day);
+  const date = parseLocalISODate(isoDate);
+  if (!date) return isoDate || "";
   const weekday = WEEKDAY_NAMES[date.getDay()];
   const monthName = MONTH_NAMES[date.getMonth()];
+  return `${weekday}, ${date.getDate()} ${monthName} ${date.getFullYear()}`;
+}
 
-  return `${weekday}, ${day} ${monthName} ${year}`;
+/**
+ * Formats an ISO date string "YYYY-MM-DD" as "June 2026".
+ * @param {string} isoDate
+ * @returns {string}
+ */
+export function formatMonthYear(isoDate) {
+  const date = parseLocalISODate(isoDate);
+  if (!date) return "";
+  return `${FULL_MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+/**
+ * Formats an ISO date string "YYYY-MM-DD" as "Friday, 19 June".
+ * @param {string} isoDate
+ * @returns {string}
+ */
+export function formatWeekdayDayMonth(isoDate) {
+  const date = parseLocalISODate(isoDate);
+  if (!date) return "";
+  return `${FULL_WEEKDAY_NAMES[date.getDay()]}, ${date.getDate()} ${FULL_MONTH_NAMES[date.getMonth()]}`;
 }
 
 /**

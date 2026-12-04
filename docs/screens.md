@@ -4,8 +4,8 @@
 |---|---|---|---|
 | `/` | Redirect (`/movies`) | RootLayout | Redirect configured |
 | `/movies` | Movies List / Browse | RootLayout | Implemented |
-| `/movies/:movieId/book/cinema` | Booking: Select Cinema (Step 1) | RootLayout > BookingLayout (BookingGrid) | Layout ready, placeholder |
-| `/movies/:movieId/book/showtime` | Booking: Select Showtime (Step 2) | RootLayout > BookingLayout (BookingGrid) | Guarded (`cinema`), placeholder |
+| `/movies/:movieId/book/cinema` | Booking: Select Cinema (Step 1) | RootLayout > BookingLayout (BookingGrid) | Implemented |
+| `/movies/:movieId/book/showtime` | Booking: Select Showtime (Step 2) | RootLayout > BookingLayout (BookingGrid) | Guarded (`cinema`), Implemented |
 | `/movies/:movieId/book/seats` | Booking: 2D Seat Selection (Step 3) | RootLayout > BookingLayout (BookingGrid) | Guarded (`showtime`), placeholder |
 | `/movies/:movieId/book/seats/immersive` | Booking: 3D Immersive Seat View | RootLayout > BookingLayout (BookingGrid) | Guarded (`showtime`), placeholder |
 | `/movies/:movieId/book/payment` | Booking: Payment & Summary (Step 4) | RootLayout > BookingLayout (BookingGrid) | Guarded (`seats`), placeholder |

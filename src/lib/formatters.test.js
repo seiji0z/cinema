@@ -5,6 +5,8 @@ import {
   formatTime,
   formatRuntime,
   formatLongDate,
+  formatMonthYear,
+  formatWeekdayDayMonth,
   formatDistance,
 } from "./formatters.js";
 
@@ -32,6 +34,11 @@ test("formatRuntime formats runtime minutes to human text", () => {
 test("formatLongDate parses ISO as local date without UTC offset shift", () => {
   assert.equal(formatLongDate("2026-06-19"), "Fri, 19 Jun 2026");
   assert.equal(formatLongDate("2026-01-01"), "Thu, 1 Jan 2026");
+});
+
+test("formatMonthYear and formatWeekdayDayMonth format local dates", () => {
+  assert.equal(formatMonthYear("2026-06-19"), "June 2026");
+  assert.equal(formatWeekdayDayMonth("2026-06-19"), "Friday, 19 June");
 });
 
 test("formatDistance formats meters and kilometers", () => {
