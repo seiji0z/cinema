@@ -1,0 +1,51 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import regularHall from "../halls/regular.js";
+import {
+  computeSeatPositions,
+  computeAisleCenters,
+  computeViewpoint,
+} from "./seatMath.js";
+
+test("computeSeatPositions produces 84 symmetric seats across rows A-G", () => {
+  const positions = computeSeatPositions(regularHall);
+  assert.equal(positions.length, 84);
+
+  const a1 = positions.find((s) => s.id === "A1");
+  const a12 = positions.find((s) => s.id === "A12");
+  assert.ok(a1 && a12);
+  assert.equal(Number((a1.x + a12.x).toFixed(4)), 0);
+
+  const g1 = positions.find((s) => s.id === "G1");
+  assert.ok(g1.floorY > a1.floorY);
+  assert.ok(g1.z > a1.z);
+});
+
+test("computeAisleCenters returns two symmetric aisles", () => {
+  const aisles = computeAisleCenters(regularHall);
+  assert.equal(aisles.length, 2);
+  assert.equal(Number((aisles[0] + aisles[1]).toFixed(4)), 0);
+});
+
+test("computeViewpoint centers between multiple selected seats and aims at screen", () => {
+  const positions = computeSeatPositions(regularHall);
+  const e6 = positions.find((s) => s.id === "E6");
+  const e7 = positions.find((s) => s.id === "E7");
+
+  const vp = computeViewpoint(positions, ["E6", "E7"], regularHall);
+  assert.equal(vp.isDefaultPreview, false);
+  assert.deepEqual(vp.activeSeatIds, ["E6", "E7"]);
+  assert.equal(vp.position[0], Number(((e6.x + e7.x) / 2).toFixed(4)));
+  assert.equal(
+    vp.position[1],
+    Number((e6.floorY + regularHall.threeParams.eyeHeight).toFixed(4))
+  );
+  assert.ok(vp.initialPitch > 0);
+});
+
+test("computeViewpoint falls back to default seat when selection is empty", () => {
+  const positions = computeSeatPositions(regularHall);
+  const vp = computeViewpoint(positions, [], regularHall);
+  assert.equal(vp.isDefaultPreview, true);
+  assert.deepEqual(vp.activeSeatIds, [regularHall.threeParams.defaultSeatId]);
+});

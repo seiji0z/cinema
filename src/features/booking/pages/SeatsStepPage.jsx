@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { Box } from "lucide-react";
 import useDocumentTitle from "@/hooks/useDocumentTitle.js";
 import { useAsync } from "@/hooks/useAsync.js";
@@ -109,13 +109,12 @@ export default function SeatsStepPage() {
         </p>
 
         <Button
+          as={Link}
+          to={paths.bookingImmersive(movieId)}
           variant="secondary"
           size="md"
           className="px-4 text-fg hover:text-fg"
           leftIcon={<Box className="w-4 h-4 text-accent" aria-hidden="true" />}
-          onClick={() =>
-            toast.info("3D Immersive view will be added in a later update.")
-          }
         >
           Immersive view
         </Button>

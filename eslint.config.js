@@ -41,4 +41,10 @@ export default [
       react: { version: "detect" },
     },
   },
+  {
+    files: ["src/features/immersive/scene/**/*.{js,jsx}"],
+    rules: {
+      "react/no-unknown-property": "off",
+    },
+  },
 ];
