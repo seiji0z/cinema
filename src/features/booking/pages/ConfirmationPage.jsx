@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
-import { QRCodeSVG } from "qrcode.react";
-import {
-  ArrowLeft,
-  CalendarPlus,
-  Check,
-  CheckCircle2,
-  Copy,
-} from "lucide-react";
+import { ArrowLeft, CalendarPlus, Check, Copy } from "lucide-react";
 import useDocumentTitle from "@/hooks/useDocumentTitle.js";
 import { PageContainer } from "@/components/shared/PageContainer.jsx";
 import { Stepper } from "@/components/layout/Stepper.jsx";
@@ -28,8 +21,8 @@ export default function ConfirmationPage() {
   const toast = useToast();
   const [copied, setCopied] = useState(false);
 
-  const booking = useTicketsStore((s) =>
-    s.bookings.find((b) => b.reference === reference) || null
+  const booking = useTicketsStore(
+    (s) => s.bookings.find((b) => b.reference === reference) || null
   );
 
   useDocumentTitle(
@@ -83,13 +76,6 @@ export default function ConfirmationPage() {
   }
 
   const sortedSeats = [...(booking.seatIds || [])].sort();
-  const qrPayload = JSON.stringify({
-    ref: booking.reference,
-    movie: booking.movie.id,
-    cinema: booking.cinema.id,
-    showtime: booking.showtime.id,
-    seats: sortedSeats,
-  });
 
   return (
     <PageContainer className="py-6 space-y-6">
@@ -122,10 +108,12 @@ export default function ConfirmationPage() {
             <span className="text-xs font-semibold uppercase tracking-wider text-accent">
               Booking confirmed
             </span>
-            <CheckCircle2
-              className="w-4 h-4 text-success"
+            <span
+              className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-success/20 text-success"
               aria-hidden="true"
-            />
+            >
+              <Check className="w-3 h-3 stroke-[3]" />
+            </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-fg tracking-tight">
             You&apos;re going to the movies
@@ -169,13 +157,11 @@ export default function ConfirmationPage() {
         {/* E-Ticket card */}
         <div className="bg-surface border border-line rounded-panel overflow-hidden flex flex-col sm:flex-row">
           {/* QR code stub */}
-          <div className="bg-fg text-canvas p-5 sm:p-6 flex items-center justify-center shrink-0">
-            <QRCodeSVG
-              value={qrPayload}
-              size={148}
-              bgColor="transparent"
-              fgColor="currentColor"
-              level="M"
+          <div className="bg-fg p-4 sm:p-5 flex items-center justify-center shrink-0">
+            <img
+              src="/qr.png"
+              alt={`QR code for booking ${booking.reference}`}
+              className="w-40 h-40 object-contain select-none"
             />
           </div>
 

@@ -104,7 +104,7 @@
  * @typedef {Object} Booking
  * @property {string} reference
  * @property {string} createdAt
- * @property {Pick<Movie, "id" | "title" | "rating" | "runtimeMinutes" | "posterUrl">} movie
+ * @property {Pick<Movie, "id" | "title" | "rating" | "runtimeMinutes" | "posterUrl" | "synopsis">} movie
  * @property {Pick<Cinema, "id" | "name" | "area" | "address">} cinema
  * @property {Pick<Showtime, "id" | "date" | "time" | "hallId" | "hallName" | "hallType" | "formatLabel">} showtime
  * @property {string[]} seatIds

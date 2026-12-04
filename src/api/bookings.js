@@ -142,6 +142,7 @@ export function createBooking({
           rating: movie.rating,
           runtimeMinutes: movie.runtimeMinutes,
           posterUrl: movie.posterUrl,
+          synopsis: movie.synopsis || "",
         },
         cinema: {
           id: cinema.id,
