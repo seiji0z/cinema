@@ -7,6 +7,7 @@ import {
   detectCardBrand,
 } from "../lib/validators.js";
 import { computeSeatStatuses } from "../lib/availability.js";
+import { getHallConfig } from "../features/immersive/halls/index.js";
 import { calcTotals } from "../lib/pricing.js";
 import { respond, ApiError } from "./client.js";
 
@@ -70,7 +71,8 @@ export function createBooking({
       }
 
       // 3. Re-verify seat availability
-      const availability = computeSeatStatuses(showtime.id);
+      const hallConfig = getHallConfig(showtime.hallType);
+      const availability = computeSeatStatuses(showtime.id, hallConfig.layout);
       const unavailable = seatIds.some((id) => availability.statuses[id] === "unavailable");
       if (unavailable) {
         throw new ApiError(

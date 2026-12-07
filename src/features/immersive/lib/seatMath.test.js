@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import regularHall from "../halls/regular.js";
+import imaxHall from "../halls/imax.js";
 import {
   computeSeatPositions,
   computeAisleCenters,
@@ -48,4 +49,17 @@ test("computeViewpoint falls back to default seat when selection is empty", () =
   const vp = computeViewpoint(positions, [], regularHall);
   assert.equal(vp.isDefaultPreview, true);
   assert.deepEqual(vp.activeSeatIds, [regularHall.threeParams.defaultSeatId]);
+});
+
+test("imaxHall computes 160 symmetric seats with steeper stadium rake", () => {
+  const positions = computeSeatPositions(imaxHall);
+  assert.equal(positions.length, 160);
+
+  const a1 = positions.find((s) => s.id === "A1");
+  const a16 = positions.find((s) => s.id === "A16");
+  assert.ok(a1 && a16);
+  assert.equal(Number((a1.x + a16.x).toFixed(4)), 0);
+
+  const vp = computeViewpoint(positions, [], imaxHall);
+  assert.deepEqual(vp.activeSeatIds, ["F8"]);
 });

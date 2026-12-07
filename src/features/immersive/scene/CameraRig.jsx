@@ -6,8 +6,8 @@ const MIN_FOV = 35;
 const MAX_FOV = 75;
 const DEFAULT_FOV = 55;
 const MAX_YAW_OFFSET = THREE.MathUtils.degToRad(105);
-const MIN_PITCH = THREE.MathUtils.degToRad(-24);
-const MAX_PITCH = THREE.MathUtils.degToRad(42);
+const MIN_PITCH = THREE.MathUtils.degToRad(-32);
+const MAX_PITCH = THREE.MathUtils.degToRad(58);
 
 /**
  * First-person seated camera controller.

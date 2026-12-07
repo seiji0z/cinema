@@ -137,24 +137,24 @@ export function CinemaScreen({ screen, walls, palette }) {
 
       {/* Soft screen bounce lighting casting onto seats & floor */}
       <pointLight
-        position={[0, screen.centerY, screen.z + 2.8]}
-        intensity={18}
-        distance={22}
-        decay={1.6}
+        position={[0, screen.centerY, screen.z + 3.4]}
+        intensity={Math.max(18, screen.width * 2.2)}
+        distance={Math.max(22, screen.width * 2.4)}
+        decay={1.5}
         color={palette.accent}
       />
       <pointLight
-        position={[-2.8, screen.centerY - 0.3, screen.z + 2.6]}
-        intensity={7}
-        distance={16}
-        decay={1.8}
+        position={[-screen.width * 0.28, screen.centerY - 0.3, screen.z + 3.0]}
+        intensity={Math.max(7, screen.width * 0.9)}
+        distance={Math.max(16, screen.width * 1.9)}
+        decay={1.6}
         color={palette.fg}
       />
       <pointLight
-        position={[2.8, screen.centerY - 0.3, screen.z + 2.6]}
-        intensity={7}
-        distance={16}
-        decay={1.8}
+        position={[screen.width * 0.28, screen.centerY - 0.3, screen.z + 3.0]}
+        intensity={Math.max(7, screen.width * 0.9)}
+        distance={Math.max(16, screen.width * 1.9)}
+        decay={1.6}
         color={palette.fg}
       />
     </group>

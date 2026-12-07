@@ -2,6 +2,7 @@ import cinemasData from "../data/cinemas.json" with { type: "json" };
 import moviesData from "../data/movies.json" with { type: "json" };
 import { HALL_TYPES } from "../lib/constants.js";
 import { computeSeatStatuses } from "../lib/availability.js";
+import { getHallConfig } from "../features/immersive/halls/index.js";
 import { isPast } from "../lib/dates.js";
 import { respond, ApiError } from "./client.js";
 
@@ -29,7 +30,11 @@ function generateHallShowtimes(cinema, movie, hall, date) {
     const timeCompact = `${String(hours).padStart(2, "0")}${String(minutes).padStart(2, "0")}`;
 
     const showtimeId = [cinema.id, movie.id, date, timeCompact, hall.id].join("_");
-    const { seatsLeft, capacity, level } = computeSeatStatuses(showtimeId);
+    const hallConfig = getHallConfig(hall.type);
+    const { seatsLeft, capacity, level } = computeSeatStatuses(
+      showtimeId,
+      hallConfig.layout
+    );
 
     const past = isPast(date, timeHHmm);
     const status = past ? "past" : level;

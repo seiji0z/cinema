@@ -69,8 +69,23 @@ export function TheaterArchitecture({ hallConfig, aisleCenters, palette }) {
     };
   }, [geometries, materials]);
 
-  const sconceZPositions = [-2.4, 0.8, 4.0, 6.8];
-  const baffleZPositions = [-3.2, -0.4, 2.4, 5.2];
+  const sconceZPositions = useMemo(() => {
+    const start = walls.frontZ + 3.2;
+    const end = walls.backZ - 1.5;
+    const count = 4;
+    const step = (end - start) / Math.max(1, count - 1);
+    return Array.from({ length: count }, (_, i) => Number((start + i * step).toFixed(2)));
+  }, [walls.frontZ, walls.backZ]);
+
+  const baffleZPositions = useMemo(() => {
+    const start = walls.frontZ + 2.5;
+    const end = walls.backZ - 2.8;
+    const count = 4;
+    const step = (end - start) / Math.max(1, count - 1);
+    return Array.from({ length: count }, (_, i) => Number((start + i * step).toFixed(2)));
+  }, [walls.frontZ, walls.backZ]);
+
+  const sconceY = walls.ceilingY * 0.44;
 
   return (
     <group>
@@ -158,12 +173,12 @@ export function TheaterArchitecture({ hallConfig, aisleCenters, palette }) {
           <mesh
             geometry={geometries.sconce}
             material={materials.sconceLed}
-            position={[-walls.halfWidth + 0.16, 3.2, sz]}
+            position={[-walls.halfWidth + 0.16, sconceY, sz]}
           />
           <mesh
             geometry={geometries.sconce}
             material={materials.sconceLed}
-            position={[walls.halfWidth - 0.16, 3.2, sz]}
+            position={[walls.halfWidth - 0.16, sconceY, sz]}
           />
         </React.Fragment>
       ))}

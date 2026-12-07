@@ -41,13 +41,18 @@ export default function TheaterCanvas({
     [seatPositions, selectedSeatIds, hallConfig]
   );
 
+  const hallLength =
+    hallConfig.threeParams.walls.backZ - hallConfig.threeParams.walls.frontZ;
+  const fogNear = Math.max(13, hallLength * 1.15);
+  const fogFar = Math.max(30, hallLength * 2.4);
+
   return (
     <Canvas
       dpr={[1, 2]}
       camera={{
         fov: 55,
         near: 0.1,
-        far: 55,
+        far: Math.max(60, hallLength * 3),
         position: viewpoint.position,
       }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
@@ -64,7 +69,7 @@ export default function TheaterCanvas({
       className="w-full h-full touch-none select-none cursor-grab active:cursor-grabbing"
     >
       <color attach="background" args={[palette.canvas]} />
-      <fog attach="fog" args={[palette.canvas, 13, 30]} />
+      <fog attach="fog" args={[palette.canvas, fogNear, fogFar]} />
 
       {/* Subtle house ambient + soft overhead fill */}
       <ambientLight intensity={0.42} color={palette.fgMuted} />
