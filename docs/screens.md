@@ -16,7 +16,7 @@
 | `/shop` | Popcorn & Merchandise | RootLayout > PageContainer | Implemented (Gift Shop & SMAC Membership) |
 | `/shop/checkout/:giftCardId` | Gift Card Checkout | RootLayout > BookingGrid | Implemented |
 | `/faqs` | FAQs & Help Center | RootLayout > PageContainer | Layout ready, placeholder |
-| `/tickets` | My Tickets | RootLayout > PageContainer | Layout ready, placeholder |
+| `/tickets` | My Tickets | RootLayout > PageContainer | Implemented (browser-persisted receipts and QR e-tickets) |
 | `/signin` | Authentication: Sign In | AuthLayout (Split-screen) | Layout ready, placeholder |
 | `/signup` | Authentication: Sign Up | AuthLayout (Split-screen) | Layout ready, placeholder |
 | `/dev/ui` | Design System & UI Kit Gallery | RootLayout > PageContainer | Active in DEV mode |
