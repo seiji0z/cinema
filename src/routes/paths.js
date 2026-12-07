@@ -14,6 +14,7 @@ export const paths = {
   cinemaDetail: (cinemaId = ":cinemaId") => `/cinemas/${cinemaId}`,
   experiences: () => "/experiences",
   shop: () => "/shop",
+  shopCheckout: (giftCardId = ":giftCardId") => `/shop/checkout/${giftCardId}`,
   faqs: () => "/faqs",
   tickets: () => "/tickets",
   signIn: () => "/signin",

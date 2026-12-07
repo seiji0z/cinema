@@ -13,7 +13,8 @@
 | `/cinemas` | Cinema Directory & Map | RootLayout > PageContainer | Implemented (OpenStreetMap + Leaflet) |
 | `/cinemas/:cinemaId` | Cinema Detail | RootLayout > PageContainer | Implemented |
 | `/experiences` | Cinema Experiences (IMAX, ScreenX) | RootLayout > PageContainer | Layout ready, placeholder |
-| `/shop` | Popcorn & Merchandise | RootLayout > PageContainer | Layout ready, placeholder |
+| `/shop` | Popcorn & Merchandise | RootLayout > PageContainer | Implemented (Gift Shop & SMAC Membership) |
+| `/shop/checkout/:giftCardId` | Gift Card Checkout | RootLayout > BookingGrid | Implemented |
 | `/faqs` | FAQs & Help Center | RootLayout > PageContainer | Layout ready, placeholder |
 | `/tickets` | My Tickets | RootLayout > PageContainer | Layout ready, placeholder |
 | `/signin` | Authentication: Sign In | AuthLayout (Split-screen) | Layout ready, placeholder |

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <defs>
+    <linearGradient id="smacBlue" x1="34" y1="24" x2="286" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0073cf"/>
+      <stop offset="100%" stop-color="#004a8f"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-5 160 100)">
+    <rect x="34" y="24" width="252" height="152" rx="14" fill="url(#smacBlue)"/>
+    <circle cx="118" cy="68" r="10" fill="#38bdf8"/>
+    <circle cx="146" cy="68" r="10" fill="#ec4899"/>
+    <circle cx="174" cy="68" r="10" fill="#ef4444"/>
+    <circle cx="202" cy="68" r="10" fill="#f59e0b"/>
+    <text x="160" y="122" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="1">SMAC</text>
+  </g>
+</svg>

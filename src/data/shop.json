@@ -27,21 +27,24 @@
       "id": "smac-start",
       "name": "SMAC Start",
       "price": 0,
-      "description": "Earn standard reward points and receive monthly movie updates.",
+      "imageUrl": "/assets/mock/shop/smac-start.svg",
+      "description": "Entry-level SMAC membership to start earning points on every movie ticket and snack purchase at SM Cinemas nationwide.",
       "perks": ["1x SMAC points on tickets", "Email newsletter with advance trailers", "Standard booking access"]
     },
     {
       "id": "smac",
       "name": "SMAC",
       "price": 200,
-      "description": "Earn 2x reward points, birthday movie treats, and member-exclusive screenings.",
+      "imageUrl": "/assets/mock/shop/smac.svg",
+      "description": "The standard SMAC membership with point earning, member rewards and priority booking at all SM Cinemas nationwide.",
       "perks": ["2x SMAC points on tickets and food", "Free birthday popcorn treat", "Access to advance fan screenings", "Priority lane entry"]
     },
     {
       "id": "smac-prestige",
       "name": "SMAC Prestige",
       "price": 1000,
-      "description": "VIP priority lounge access, 3x points, complimentary popcorn vouchers, and dedicated customer hotline.",
+      "imageUrl": "/assets/mock/shop/smac-prestige.svg",
+      "description": "Premium SMAC tier with lounge access, butler service and exclusive perks in SM Cinemas' Director's Club.",
       "perks": ["3x SMAC points on all purchases", "VIP lounge access at premier branches", "Quarterly Director's Club upgrade vouchers", "Dedicated concierge hotline"]
     }
   ]

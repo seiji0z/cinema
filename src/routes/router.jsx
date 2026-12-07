@@ -157,6 +157,15 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: "shop/checkout/:giftCardId",
+        lazy: async () => {
+          const { default: Component } = await import(
+            "@/features/shop/pages/GiftCardCheckoutPage.jsx"
+          );
+          return { Component };
+        },
+      },
+      {
         path: "faqs",
         lazy: async () => {
           const { default: Component } = await import(
