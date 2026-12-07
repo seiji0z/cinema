@@ -56,3 +56,12 @@
             var(--color-glow-mid) 73%,
             var(--color-glow-end) 100%);
 }
+
+/* Default orange-amber cinema banner used on CinemaDetailPage */
+@utility bg-cinema-banner {
+    background-image: linear-gradient(115deg,
+            #e63946 0%,
+            #ea7317 32%,
+            #5c2d16 68%,
+            #0d1523 100%);
+}

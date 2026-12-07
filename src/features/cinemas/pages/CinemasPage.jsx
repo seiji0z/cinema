@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
+import { useSearchParams } from "react-router";
 import Fuse from "fuse.js";
 import { MapPin } from "lucide-react";
 import useDocumentTitle from "@/hooks/useDocumentTitle.js";
@@ -43,13 +44,28 @@ function CinemasPageSkeleton() {
 
 export default function CinemasPage() {
   useDocumentTitle("Cinemas");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const areaParam = searchParams.get("area");
+  const initialArea = useMemo(
+    () => EXPLORE_AREAS.find((a) => a.id === areaParam) || null,
+    [areaParam]
+  );
 
   const [searchInput, setSearchInput] = useState("");
   const debouncedQuery = useDebounce(searchInput, 200);
-  const [activeAreaId, setActiveAreaId] = useState(null);
+  const [activeAreaId, setActiveAreaId] = useState(() => initialArea?.id || null);
   const [showAllList, setShowAllList] = useState(false);
   const [selectedCinemaId, setSelectedCinemaId] = useState(null);
-  const [focusArea, setFocusArea] = useState(null);
+  const [focusArea, setFocusArea] = useState(() =>
+    initialArea ? { center: initialArea.center, zoom: initialArea.zoom } : null
+  );
+
+  useEffect(() => {
+    if (initialArea) {
+      setActiveAreaId(initialArea.id);
+      setFocusArea({ center: initialArea.center, zoom: initialArea.zoom });
+    }
+  }, [initialArea]);
 
   const locationStatus = useLocationStore((s) => s.status);
   const userCoords = useLocationStore((s) => s.coords);
@@ -128,7 +144,10 @@ export default function CinemasPage() {
     setShowAllList(false);
     setSelectedCinemaId(null);
     setFocusArea({ center: [12.8797, 121.774], zoom: 6 });
-  }, []);
+    if (searchParams.has("area")) {
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   const handleRequestLocation = useCallback(() => {
     requestLocation();

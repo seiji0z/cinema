@@ -11,7 +11,7 @@
 | `/movies/:movieId/book/payment` | Booking: Payment & Summary (Step 4) | RootLayout > BookingLayout (BookingGrid) | Guarded (`seats`), Implemented |
 | `/booking/confirmation/:reference` | Booking Confirmation & E-Ticket | RootLayout > PageContainer (BookingGrid) | Implemented |
 | `/cinemas` | Cinema Directory & Map | RootLayout > PageContainer | Implemented (OpenStreetMap + Leaflet) |
-| `/cinemas/:cinemaId` | Cinema Detail | RootLayout > PageContainer | Layout ready, placeholder |
+| `/cinemas/:cinemaId` | Cinema Detail | RootLayout > PageContainer | Implemented |
 | `/experiences` | Cinema Experiences (IMAX, ScreenX) | RootLayout > PageContainer | Layout ready, placeholder |
 | `/shop` | Popcorn & Merchandise | RootLayout > PageContainer | Layout ready, placeholder |
 | `/faqs` | FAQs & Help Center | RootLayout > PageContainer | Layout ready, placeholder |
