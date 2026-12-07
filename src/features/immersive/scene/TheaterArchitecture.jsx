@@ -8,8 +8,15 @@ import * as THREE from "three";
  */
 export function TheaterArchitecture({ hallConfig, aisleCenters, palette }) {
   const { layout, threeParams } = hallConfig;
-  const { rowPitchZ, firstRowZ, baseFloorY, rakePerRow, walls, aisleWidth } =
-    threeParams;
+  const {
+    rowPitchZ,
+    firstRowZ,
+    baseFloorY,
+    rakePerRow,
+    walls,
+    aisleWidth,
+    screen,
+  } = threeParams;
 
   const hallWidth = walls.halfWidth * 2;
   const hallLength = walls.backZ - walls.frontZ;
@@ -70,12 +77,17 @@ export function TheaterArchitecture({ hallConfig, aisleCenters, palette }) {
   }, [geometries, materials]);
 
   const sconceZPositions = useMemo(() => {
-    const start = walls.frontZ + 3.2;
-    const end = walls.backZ - 1.5;
-    const count = 4;
+    const start = screen?.panoramic
+      ? screen.z + (screen.sideLength || 9.0) + 1.2
+      : walls.frontZ + 3.2;
+    const end = walls.backZ - 1.4;
+    if (start >= end) return [Number(((start + end) / 2).toFixed(2))];
+    const count = screen?.panoramic ? 2 : 4;
     const step = (end - start) / Math.max(1, count - 1);
-    return Array.from({ length: count }, (_, i) => Number((start + i * step).toFixed(2)));
-  }, [walls.frontZ, walls.backZ]);
+    return Array.from({ length: count }, (_, i) =>
+      Number((start + i * step).toFixed(2))
+    );
+  }, [walls.frontZ, walls.backZ, screen]);
 
   const baffleZPositions = useMemo(() => {
     const start = walls.frontZ + 2.5;

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import regularHall from "../halls/regular.js";
 import imaxHall from "../halls/imax.js";
 import directorsClubHall from "../halls/directorsClub.js";
+import screenxHall from "../halls/screenx.js";
 import {
   computeSeatPositions,
   computeAisleCenters,
@@ -76,4 +77,18 @@ test("directorsClubHall computes 32 intimate VIP seats with C4 default", () => {
 
   const vp = computeViewpoint(positions, [], directorsClubHall);
   assert.deepEqual(vp.activeSeatIds, ["C4"]);
+});
+
+test("screenxHall computes 112 symmetric seats with E7 panoramic default", () => {
+  const positions = computeSeatPositions(screenxHall);
+  assert.equal(positions.length, 112);
+
+  const a1 = positions.find((s) => s.id === "A1");
+  const a14 = positions.find((s) => s.id === "A14");
+  assert.ok(a1 && a14);
+  assert.equal(Number((a1.x + a14.x).toFixed(4)), 0);
+
+  const vp = computeViewpoint(positions, [], screenxHall);
+  assert.deepEqual(vp.activeSeatIds, ["E7"]);
+  assert.equal(screenxHall.threeParams.screen.panoramic, true);
 });
