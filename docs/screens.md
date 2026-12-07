@@ -10,7 +10,7 @@
 | `/movies/:movieId/book/seats/immersive` | Booking: 3D Immersive Seat View | RootLayout > BookingLayout (BookingGrid) | Guarded (`showtime`), Implemented (Regular, IMAX, Director's Club, ScreenX) |
 | `/movies/:movieId/book/payment` | Booking: Payment & Summary (Step 4) | RootLayout > BookingLayout (BookingGrid) | Guarded (`seats`), Implemented |
 | `/booking/confirmation/:reference` | Booking Confirmation & E-Ticket | RootLayout > PageContainer (BookingGrid) | Implemented |
-| `/cinemas` | Cinema Directory & Map | RootLayout > PageContainer | Layout ready, placeholder |
+| `/cinemas` | Cinema Directory & Map | RootLayout > PageContainer | Implemented (OpenStreetMap + Leaflet) |
 | `/cinemas/:cinemaId` | Cinema Detail | RootLayout > PageContainer | Layout ready, placeholder |
 | `/experiences` | Cinema Experiences (IMAX, ScreenX) | RootLayout > PageContainer | Layout ready, placeholder |
 | `/shop` | Popcorn & Merchandise | RootLayout > PageContainer | Layout ready, placeholder |
