@@ -96,6 +96,7 @@ export default function TheaterCanvas({
         seatStatuses={seatStatuses}
         selectedSeatIds={selectedSeatIds}
         hoveredSeatId={hoveredSeatId}
+        seatStyle={hallConfig.threeParams?.seatStyle || "standard"}
         palette={palette}
         onHoverSeat={onHoverSeat}
         onToggleSeat={onToggleSeat}

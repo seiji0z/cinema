@@ -11,13 +11,17 @@ export function InstancedSeats({
   seatStatuses,
   selectedSeatIds,
   hoveredSeatId,
+  seatStyle = "standard",
   palette,
   onHoverSeat,
   onToggleSeat,
 }) {
   const meshRef = useRef(null);
 
-  const geometry = useMemo(() => createCinemaSeatGeometry(), []);
+  const geometry = useMemo(
+    () => createCinemaSeatGeometry(seatStyle),
+    [seatStyle]
+  );
   const material = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
