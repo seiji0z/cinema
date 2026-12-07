@@ -23,8 +23,8 @@
 ### Experiences (`public/assets/mock/experiences/`)
 - `imax.jpg`
 - `screenx.jpg`
-- `directors-club.jpg`
-- `regular.jpg`
+- `directorclub.jpg`
+- `regular cinema seats.jpg`
 
 ### Shop (`public/assets/mock/shop/`)
 - `gift-500.png`

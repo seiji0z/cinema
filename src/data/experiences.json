@@ -24,7 +24,7 @@
     "tagline": "Your seat. Your sanctuary.",
     "description": "Premium cinema luxury featuring deep plush leather recliners, in-seat call button butler service, and complimentary freshly popped popcorn delivered directly to your side table.",
     "featureTags": ["LEATHER RECLINERS", "BUTLER SERVICE", "COMPLIMENTARY POPCORN"],
-    "imageUrl": "/assets/mock/experiences/directors-club.jpg"
+    "imageUrl": "/assets/mock/experiences/directorclub.jpg"
   },
   {
     "id": "regular",
@@ -33,6 +33,6 @@
     "tagline": "Everyday magic on the big screen.",
     "description": "Crystal-clear digital projection and powerful surround sound bringing timeless storytelling alive across our nationwide network of neighborhood screens.",
     "featureTags": ["DIGITAL PROJECTION", "SURROUND SOUND", "COMFORT SEATING"],
-    "imageUrl": "/assets/mock/experiences/regular.jpg"
+    "imageUrl": "/assets/mock/experiences/regular%20cinema%20seats.jpg"
   }
 ]
