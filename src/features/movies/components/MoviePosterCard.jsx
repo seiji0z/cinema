@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn.js";
 import { Badge } from "@/components/ui/Badge.jsx";
 import { Button } from "@/components/ui/Button.jsx";
 import { paths } from "@/routes/paths.js";
+import { formatLongDate } from "@/lib/formatters.js";
 
 /**
  * @param {{ movie: import("@/api/types.js").Movie, className?: string }} props
@@ -28,11 +29,7 @@ export function MoviePosterCard({ movie, className }) {
         ) : (
           /* Fallback gradient when image fails to load */
           <div
-            className="w-full h-full flex items-end justify-start p-3"
-            style={{
-              background:
-                "linear-gradient(to top, #0d1523 0%, #162235 50%, #1b2a42 100%)",
-            }}
+            className="w-full h-full flex items-end justify-start p-3 bg-gradient-to-t from-canvas via-surface to-surface-2"
           >
             <span className="text-fg-muted text-xs font-medium leading-tight line-clamp-3">
               {movie.title}
@@ -69,33 +66,23 @@ export function MoviePosterCard({ movie, className }) {
         </button>
 
         {/* BOTTOM RIGHT — Trailer pill */}
-        <div className="absolute bottom-2.5 right-2.5">
-          <button
-            type="button"
-            aria-label={
-              movie.trailerUrl
-                ? `Watch ${movie.title} trailer`
-                : `Trailer not available for ${movie.title}`
-            }
-            disabled={!movie.trailerUrl}
-            onClick={
-              movie.trailerUrl
-                ? () => window.open(movie.trailerUrl, "_blank", "noopener")
-                : undefined
-            }
-            className={cn(
-              "inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-xs font-medium",
-              "bg-canvas/80 border border-line text-fg backdrop-blur-sm",
-              "transition-colors",
-              movie.trailerUrl
-                ? "hover:bg-surface/90 cursor-pointer"
-                : "opacity-60 cursor-default"
-            )}
-          >
-            <Play className="w-3 h-3 fill-current" aria-hidden="true" />
-            Trailer
-          </button>
-        </div>
+        {movie.trailerUrl && (
+          <div className="absolute bottom-2.5 right-2.5">
+            <button
+              type="button"
+              aria-label={`Watch ${movie.title} trailer`}
+              onClick={() => window.open(movie.trailerUrl, "_blank", "noopener")}
+              className={cn(
+                "inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-xs font-medium",
+                "bg-canvas/80 border border-line text-fg backdrop-blur-sm",
+                "transition-colors hover:bg-surface/90 cursor-pointer"
+              )}
+            >
+              <Play className="w-3 h-3 fill-current" aria-hidden="true" />
+              Trailer
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Content wrapper with title and CTA aligned */}
@@ -104,6 +91,11 @@ export function MoviePosterCard({ movie, className }) {
         <h3 className="text-sm font-semibold text-fg leading-snug line-clamp-3">
           {movie.title}
         </h3>
+        {movie.status === "soon" && movie.releaseDate && (
+          <p className="text-xs text-fg-muted">
+            Announced release · {formatLongDate(movie.releaseDate)}
+          </p>
+        )}
 
         {/* CTA — "Get tickets" on left, "→" on right */}
         <Button

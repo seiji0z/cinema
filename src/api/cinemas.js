@@ -1,4 +1,5 @@
 import cinemasData from "../data/cinemas.json" with { type: "json" };
+import moviesData from "../data/movies.json" with { type: "json" };
 import { respond, ApiError } from "./client.js";
 
 /**
@@ -46,7 +47,14 @@ export function getCinema(id, { signal } = {}) {
 export function getCinemasForMovie(movieId, { signal } = {}) {
   return respond(
     () => {
-      return cinemasData.filter((c) => c.movieIds.includes(movieId));
+      const movie = moviesData.find((item) => item.id === movieId);
+      if (movie?.status === "soon") {
+        return cinemasData.filter((cinema) =>
+          cinema.halls.some((hall) => movie.hallTypes.includes(hall.type))
+        );
+      }
+
+      return cinemasData.filter((cinema) => cinema.movieIds.includes(movieId));
     },
     { signal }
   );

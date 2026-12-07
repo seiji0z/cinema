@@ -11,6 +11,7 @@ import { getShowtimes } from "@/api/showtimes.js";
 import { useBookingStore } from "@/store/bookingStore.js";
 import { getNextDays } from "@/lib/dates.js";
 import {
+  formatLongDate,
   formatMonthYear,
   formatWeekdayDayMonth,
 } from "@/lib/formatters.js";
@@ -183,8 +184,20 @@ export default function ShowtimeStepPage() {
 
         {!loading && !error && (!groups || groups.length === 0) && (
           <EmptyState
-            title="No showtimes available"
-            description="There are no compatible screenings scheduled at this cinema on the selected date. Try another date or cinema."
+            title={
+              movie?.status === "soon" &&
+              movie.releaseDate &&
+              activeDate < movie.releaseDate
+                ? "This movie hasn't reached its release date"
+                : "No showtimes available"
+            }
+            description={
+              movie?.status === "soon" &&
+              movie.releaseDate &&
+              activeDate < movie.releaseDate
+                ? `The announced release date is ${formatLongDate(movie.releaseDate)}. Preview showtimes aren't shown before release; the date strip stays within the next 7 days.`
+                : "There are no compatible screenings scheduled at this cinema on the selected date. Try another date or cinema."
+            }
           />
         )}
 

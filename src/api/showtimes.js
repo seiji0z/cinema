@@ -80,6 +80,9 @@ export function getShowtimes({ cinemaId, movieId, date, signal } = {}) {
       if (!movie) {
         throw new ApiError("not_found", `Movie "${movieId}" not found.`, false);
       }
+      if (movie.status === "soon" && date < movie.releaseDate) {
+        return [];
+      }
 
       // Filter cinema halls whose type is compatible with this movie's formats
       const matchingHalls = cinema.halls.filter((hall) =>

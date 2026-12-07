@@ -164,6 +164,13 @@ export default function MoviesPage() {
         </div>
       </div>
 
+      {activeTab === "soon" && (
+        <p className="text-sm text-fg-muted">
+          Release dates are studio announcements; Philippine release dates and
+          cinema schedules may vary. Booking availability is a demo preview.
+        </p>
+      )}
+
       {/* ── Filters ───────────────────────────────────────────── */}
       <MovieFilters
         selectedGenre={selectedGenre}

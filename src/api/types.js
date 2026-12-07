@@ -10,7 +10,7 @@
  * @property {"now" | "soon"} status
  * @property {string} rating
  * @property {string[]} genres
- * @property {number} runtimeMinutes
+ * @property {number | null} runtimeMinutes
  * @property {string} synopsis
  * @property {string} releaseDate
  * @property {string[]} hallTypes

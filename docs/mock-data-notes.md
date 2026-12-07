@@ -15,14 +15,10 @@
 - `possession-of-daphne.jpg`
 - `qcinema-angh.jpg`
 - `qcinema-big-little-things.jpg`
-- `velocity-rush.jpg`
-- `beyond-the-horizon.jpg`
-- `shadows-of-intramuros.jpg`
-- `neon-symphony-live.jpg`
-- `the-clockwork-kingdom.jpg`
 
 ### Movie Stills (`public/assets/mock/stills/`)
 - Same base filenames as above with `.jpg` extension (e.g. `godzilla-minus-zero.jpg`, `2-valid-ids.jpg`).
+- Coming-soon posters and stills are loaded from their studio image URLs rather than local mock files.
 
 ### Experiences (`public/assets/mock/experiences/`)
 - `imax.jpg`
@@ -47,8 +43,10 @@
    - ScreenX: ₱420 (placeholder)
 2. **Coordinates**:
    - Best-effort approximate real-world coordinates for the 18 SM Cinema branches. Marked as approximate in documentation.
-3. **Coming Soon Titles**:
-   - 5 fictional titles created to populate the Coming Soon filter: *Velocity Rush*, *Beyond the Horizon*, *Shadows of Intramuros*, *Neon Symphony Live*, and *The Clockwork Kingdom*.
+3. **Coming Soon Movies**:
+   - Coming-soon titles and release dates are sourced from studio announcements: [Avengers: Doomsday](https://www.marvel.com/movies/avengers-doomsday), [Dune: Part Three](https://www.dunemovie.com/), [The Angry Birds Movie 3](https://www.paramount.com/movies/the-angry-birds-movie-3), [Children of Blood and Bone](https://www.paramount.com/movies/children-blood-and-bone), and [Sonic the Hedgehog 4](https://www.paramount.com/movies/sonic-the-hedgehog-4).
+   - Promotional images are hotlinked from the studios' official sites/CDN, except the *Avengers: Doomsday* teaser poster, which is hosted on Wikimedia. Release dates reflect announced studio dates and may not match the Philippine release schedule. Unannounced ratings display as `NR`; runtimes remain `null` until confirmed.
+   - Upcoming titles are available in the demo booking flow at cinemas with compatible hall formats. These are not confirmed SM Cinema listings; mock showtimes are hidden before the movie's release date.
 4. **Cinemas Lineups**:
    - SM City Baguio displays exactly *Godzilla Minus Zero* and *2 Valid IDs*.
    - *2 Valid IDs* plays at all 6 Figma cinema selection branches (`sm-aura-premier`, `light-residences`, `sm-city-muntinlupa`, `sm-city-sangandaan`, `sm-city-angono`, `sm-city-pulilan`).

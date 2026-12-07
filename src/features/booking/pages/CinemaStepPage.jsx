@@ -153,6 +153,12 @@ export default function CinemaStepPage() {
         <p className="text-sm sm:text-base text-fg-muted">
           Pick where you&apos;d like to watch. Showtimes come next.
         </p>
+        {movie?.status === "soon" && (
+          <p className="text-sm text-fg-muted">
+            For this demo, cinemas are matched by compatible hall format.
+            Confirmed Philippine locations and schedules may differ.
+          </p>
+        )}
       </div>
 
       {/* Search & Location Filter Chips */}
