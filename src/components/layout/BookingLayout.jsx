@@ -1,13 +1,28 @@
 import React from "react";
-import { Outlet, useLocation, useParams, Link } from "react-router";
+import { Outlet, Navigate, useLocation, useParams, Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { Stepper } from "./Stepper.jsx";
 import { PageContainer } from "@/components/shared/PageContainer.jsx";
+import { useAuthStore } from "@/store/authStore.js";
 import { paths } from "@/routes/paths.js";
 
 export function BookingLayout() {
   const location = useLocation();
   const { movieId } = useParams();
+  const user = useAuthStore((s) => s.user);
+
+  if (!user) {
+    return (
+      <Navigate
+        to={paths.signIn()}
+        state={{
+          from: `${location.pathname}${location.search}`,
+          reason: "booking",
+        }}
+        replace
+      />
+    );
+  }
 
   // Derive current step from route
   const pathname = location.pathname;

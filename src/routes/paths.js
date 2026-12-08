@@ -17,6 +17,7 @@ export const paths = {
   shopCheckout: (giftCardId = ":giftCardId") => `/shop/checkout/${giftCardId}`,
   faqs: () => "/faqs",
   tickets: () => "/tickets",
+  purchases: () => "/purchases",
   signIn: () => "/signin",
   signUp: () => "/signup",
 };

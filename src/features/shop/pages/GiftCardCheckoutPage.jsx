@@ -12,6 +12,7 @@ import useDocumentTitle from "@/hooks/useDocumentTitle.js";
 import { useAsync } from "@/hooks/useAsync.js";
 import { getGiftCard, purchaseGiftCard } from "@/api/content.js";
 import { useAuthStore } from "@/store/authStore.js";
+import { usePurchasesStore } from "@/store/purchasesStore.js";
 import { formatPeso } from "@/lib/formatters.js";
 import { paths } from "@/routes/paths.js";
 import {
@@ -53,6 +54,7 @@ export default function GiftCardCheckoutPage() {
   const { giftCardId } = useParams();
   const toast = useToast();
   const user = useAuthStore((s) => s.user);
+  const addPurchase = usePurchasesStore((s) => s.addPurchase);
 
   const {
     data: giftCard,
@@ -155,6 +157,7 @@ export default function GiftCardCheckoutPage() {
             : { method },
       });
 
+      addPurchase(result);
       setReceipt(result);
       toast.success("Your SM Gift Card is ready!", "Purchase confirmed");
     } catch (err) {
@@ -249,8 +252,8 @@ export default function GiftCardCheckoutPage() {
             <Button as={Link} to={paths.shop()} variant="secondary" size="md">
               Back to Gift Shop
             </Button>
-            <Button as={Link} to={paths.movies()} variant="primary" size="md">
-              Browse Movies
+            <Button as={Link} to={paths.purchases()} variant="primary" size="md">
+              View My Purchases
             </Button>
           </div>
         </div>

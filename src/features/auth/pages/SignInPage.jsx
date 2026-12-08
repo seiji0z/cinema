@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router";
-import { AlertCircle } from "lucide-react";
+import { Link, useNavigate, useLocation } from "react-router";
+import { AlertCircle, Info } from "lucide-react";
 import useDocumentTitle from "@/hooks/useDocumentTitle.js";
 import { Button } from "@/components/ui/Button.jsx";
 import { Input } from "@/components/ui/Input.jsx";
@@ -15,8 +15,11 @@ import { paths } from "@/routes/paths.js";
 export default function SignInPage() {
   useDocumentTitle("Sign In | SM Cinema");
   const navigate = useNavigate();
+  const location = useLocation();
   const toast = useToast();
   const setUser = useAuthStore((s) => s.setUser);
+  const redirectTo = location.state?.from || paths.movies();
+  const fromBooking = location.state?.reason === "booking";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -49,7 +52,7 @@ export default function SignInPage() {
       const user = await signIn({ email: emailCheck.value, password });
       setUser(user);
       toast.success(`Welcome back, ${user.firstName}!`);
-      navigate(paths.movies(), { replace: true });
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       setAuthError(err.message || "Email or password is incorrect.");
     } finally {
@@ -65,6 +68,19 @@ export default function SignInPage() {
           Access your bookings, e-tickets, and movie perks.
         </p>
       </div>
+
+      {fromBooking && !authError && (
+        <div
+          role="status"
+          className="rounded-control border border-accent/40 bg-accent/10 p-3 flex items-start gap-2.5 text-xs text-fg"
+        >
+          <Info
+            className="w-4 h-4 text-accent shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <span>Please sign in to continue booking your tickets.</span>
+        </div>
+      )}
 
       {authError && (
         <div
@@ -107,19 +123,15 @@ export default function SignInPage() {
           }}
         />
 
-        <div className="space-y-1.5">
-          <TurnstileMock
-            onVerifyChange={(verified) => {
-              setHumanVerified(verified);
-              if (verified && errors.human) {
-                setErrors((p) => ({ ...p, human: undefined }));
-              }
-            }}
-          />
-          {errors.human && (
-            <p className="text-xs text-danger font-medium">{errors.human}</p>
-          )}
-        </div>
+        <TurnstileMock
+          error={errors.human}
+          onVerify={(verified) => {
+            setHumanVerified(verified);
+            if (verified && errors.human) {
+              setErrors((p) => ({ ...p, human: undefined }));
+            }
+          }}
+        />
 
         <Button
           type="submit"

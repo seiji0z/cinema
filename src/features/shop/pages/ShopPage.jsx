@@ -68,6 +68,17 @@ export default function ShopPage() {
           title="Gift Shop"
           description="Experience the magic of cinema firsthand. From cinema load, ticket vouchers to exclusive limited-edition movie memorabilia, find everything you need to indulge your passion for movies."
           size="hero"
+          action={
+            <Button
+              as={Link}
+              to={paths.purchases()}
+              variant="secondary"
+              size="sm"
+              leftIcon={<ShoppingBag className="w-4 h-4" aria-hidden="true" />}
+            >
+              My Purchases
+            </Button>
+          }
         />
       </div>
 

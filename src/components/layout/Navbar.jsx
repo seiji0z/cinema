@@ -1,8 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User, LogOut, Ticket, ChevronDown, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/Button.jsx";
 import { PageContainer } from "@/components/shared/PageContainer.jsx";
+import { useAuthStore } from "@/store/authStore.js";
+import { useToast } from "@/components/ui/Toast.jsx";
+import { paths } from "@/routes/paths.js";
 import { cn } from "@/lib/cn.js";
 
 const NAV_LINKS = [
@@ -15,23 +18,53 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef(null);
   const location = useLocation();
+  const user = useAuthStore((s) => s.user);
+  const clearUser = useAuthStore((s) => s.clearUser);
+  const toast = useToast();
 
-  // Close mobile menu on route change
+  const handleSignOut = () => {
+    clearUser();
+    setIsOpen(false);
+    setUserMenuOpen(false);
+    toast.info("You have been signed out.");
+  };
+
+  const displayName = user
+    ? [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email
+    : "";
+
+  // Close menus on route change
   useEffect(() => {
     setIsOpen(false);
+    setUserMenuOpen(false);
   }, [location.pathname]);
 
-  // Close mobile menu on Escape key
+  // Close menus on Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
+      if (e.key === "Escape") {
+        if (isOpen) setIsOpen(false);
+        if (userMenuOpen) setUserMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, userMenuOpen]);
+
+  // Close user dropdown on outside click
+  useEffect(() => {
+    if (!userMenuOpen) return;
+    const handleClickOutside = (e) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+        setUserMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [userMenuOpen]);
 
   return (
     <header className="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-line">
@@ -85,10 +118,90 @@ export function Navbar() {
         </nav>
 
         {/* Right CTA */}
-        <div className="hidden md:flex items-center">
-          <Button as={Link} to="/signin" variant="primary" size="sm">
-            Sign in
-          </Button>
+        <div className="hidden md:flex items-center gap-3">
+          {user ? (
+            <>
+              <Link
+                to={paths.tickets()}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg transition-colors px-2 py-1.5 rounded-control"
+              >
+              </Link>
+
+              <div ref={userMenuRef} className="relative">
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={userMenuOpen}
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-control border border-line bg-surface px-3 py-1.5 min-h-[38px] text-sm font-medium text-fg transition-colors cursor-pointer",
+                    "hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  )}
+                >
+                  <User className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                  <span className="max-w-[140px] truncate">{displayName}</span>
+                  <ChevronDown
+                    className={cn(
+                      "w-3.5 h-3.5 text-fg-muted transition-transform duration-150",
+                      userMenuOpen && "rotate-180"
+                    )}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {userMenuOpen && (
+                  <div
+                    role="menu"
+                    aria-label="Account menu"
+                    className="absolute right-0 mt-2 w-56 rounded-control border border-line bg-surface shadow-xl py-1.5 z-50"
+                  >
+                    <div className="px-3.5 py-2 border-b border-line/60">
+                      <p className="text-xs font-semibold text-fg truncate">
+                        {displayName}
+                      </p>
+                      <p className="text-[11px] text-fg-subtle truncate">
+                        {user.email}
+                      </p>
+                    </div>
+
+                    <Link
+                      to={paths.tickets()}
+                      role="menuitem"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 text-sm text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
+                    >
+                      <Ticket className="w-4 h-4 text-accent" aria-hidden="true" />
+                      <span>My Tickets</span>
+                    </Link>
+
+                    <Link
+                      to={paths.purchases()}
+                      role="menuitem"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 text-sm text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
+                    >
+                      <ShoppingBag className="w-4 h-4 text-accent" aria-hidden="true" />
+                      <span>My Purchases</span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleSignOut}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-left text-sm text-danger hover:bg-surface-2 transition-colors cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" aria-hidden="true" />
+                      <span>Sign out</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <Button as={Link} to={paths.signIn()} variant="primary" size="sm">
+              Sign in
+            </Button>
+          )}
         </div>
 
         {/* Mobile menu toggle */}
@@ -128,10 +241,44 @@ export function Navbar() {
               </NavLink>
             ))}
 
-            <div className="pt-4 border-t border-line mt-2">
-              <Button as={Link} to="/signin" variant="primary" size="md" fullWidth>
-                Sign in
-              </Button>
+            <div className="pt-4 border-t border-line mt-2 space-y-3">
+              {user ? (
+                <>
+                  <div className="flex items-center justify-between px-3 py-2 rounded-control bg-surface border border-line">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-fg min-w-0">
+                      <User className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                      <span className="truncate">{displayName}</span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <Link
+                        to={paths.tickets()}
+                        className="text-xs font-medium text-accent hover:underline"
+                      >
+                        My Tickets
+                      </Link>
+                      <Link
+                        to={paths.purchases()}
+                        className="text-xs font-medium text-accent hover:underline"
+                      >
+                        My Purchases
+                      </Link>
+                    </div>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    fullWidth
+                    onClick={handleSignOut}
+                    leftIcon={<LogOut className="w-4 h-4" aria-hidden="true" />}
+                  >
+                    Sign out
+                  </Button>
+                </>
+              ) : (
+                <Button as={Link} to={paths.signIn()} variant="primary" size="md" fullWidth>
+                  Sign in
+                </Button>
+              )}
             </div>
           </nav>
         </div>

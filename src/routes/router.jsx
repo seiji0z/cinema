@@ -183,6 +183,15 @@ export const router = createBrowserRouter([
           return { Component };
         },
       },
+      {
+        path: "purchases",
+        lazy: async () => {
+          const { default: Component } = await import(
+            "@/features/account/pages/MyPurchasesPage.jsx"
+          );
+          return { Component };
+        },
+      },
       ...devRoutes,
     ],
   },

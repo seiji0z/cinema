@@ -17,6 +17,7 @@
 | `/shop/checkout/:giftCardId` | Gift Card Checkout | RootLayout > BookingGrid | Implemented |
 | `/faqs` | FAQs & Help Center | RootLayout > PageContainer | Implemented |
 | `/tickets` | My Tickets | RootLayout > PageContainer | Implemented (browser-persisted receipts and QR e-tickets) |
+| `/purchases` | My Purchases | RootLayout > PageContainer | Implemented (browser-persisted gift card vouchers and receipts) |
 | `/signin` | Authentication: Sign In | AuthLayout (Split-screen) | Layout ready, placeholder |
 | `/signup` | Authentication: Sign Up | AuthLayout (Split-screen) | Layout ready, placeholder |
 | `/dev/ui` | Design System & UI Kit Gallery | RootLayout > PageContainer | Active in DEV mode |
