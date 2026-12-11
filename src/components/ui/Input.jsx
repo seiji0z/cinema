@@ -24,7 +24,7 @@ export const Input = React.forwardRef(function Input(
   return (
     <div className={cn("w-full flex flex-col gap-1.5", className)}>
       {label && (
-        <label htmlFor={inputId} className="text-xs font-medium text-fg-muted">
+        <label htmlFor={inputId} className="text-sm font-medium text-fg-muted">
           {label}
         </label>
       )}
@@ -46,7 +46,7 @@ export const Input = React.forwardRef(function Input(
           disabled={disabled}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className="w-full bg-transparent text-fg text-sm placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed"
+          className="w-full bg-transparent text-fg text-base placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed"
           {...props}
         />
 
@@ -54,11 +54,11 @@ export const Input = React.forwardRef(function Input(
       </div>
 
       {error ? (
-        <p id={errorId} className="text-xs text-danger font-medium">
+        <p id={errorId} className="text-sm text-danger font-medium">
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="text-xs text-fg-subtle">
+        <p id={hintId} className="text-sm text-fg-muted">
           {hint}
         </p>
       ) : null}
@@ -81,7 +81,7 @@ export const Textarea = React.forwardRef(function Textarea(
   return (
     <div className={cn("w-full flex flex-col gap-1.5", className)}>
       {label && (
-        <label htmlFor={inputId} className="text-xs font-medium text-fg-muted">
+        <label htmlFor={inputId} className="text-sm font-medium text-fg-muted">
           {label}
         </label>
       )}
@@ -102,17 +102,17 @@ export const Textarea = React.forwardRef(function Textarea(
           rows={rows}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className="w-full bg-transparent text-fg text-sm placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed resize-y"
+          className="w-full bg-transparent text-fg text-base placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed resize-y"
           {...props}
         />
       </div>
 
       {error ? (
-        <p id={errorId} className="text-xs text-danger font-medium">
+        <p id={errorId} className="text-sm text-danger font-medium">
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="text-xs text-fg-subtle">
+        <p id={hintId} className="text-sm text-fg-muted">
           {hint}
         </p>
       ) : null}

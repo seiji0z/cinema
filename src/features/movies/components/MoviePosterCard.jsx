@@ -92,23 +92,29 @@ export function MoviePosterCard({ movie, className }) {
           {movie.title}
         </h3>
         {movie.status === "soon" && movie.releaseDate && (
-          <p className="text-xs text-fg-muted">
+          <p className="text-sm text-fg-muted">
             Announced release · {formatLongDate(movie.releaseDate)}
           </p>
         )}
 
-        {/* CTA — "Get tickets" on left, "→" on right */}
-        <Button
-          as={Link}
-          to={paths.bookingCinema(movie.id)}
-          variant="primary"
-          size="md"
-          fullWidth
-          className="justify-between px-4 text-sm font-medium"
-          rightIcon={<ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />}
-        >
-          Get tickets
-        </Button>
+        {/* Upcoming titles are labeled without implying tickets are available. */}
+        {movie.status === "soon" ? (
+          <Button variant="secondary" size="md" fullWidth disabled>
+            Coming soon
+          </Button>
+        ) : (
+          <Button
+            as={Link}
+            to={paths.bookingCinema(movie.id)}
+            variant="primary"
+            size="md"
+            fullWidth
+            className="justify-between px-4 text-sm font-medium"
+            rightIcon={<ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />}
+          >
+            Book tickets
+          </Button>
+        )}
       </div>
     </article>
   );

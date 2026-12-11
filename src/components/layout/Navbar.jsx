@@ -156,12 +156,19 @@ export function Navbar() {
                     className="absolute right-0 mt-2 w-56 rounded-control border border-line bg-surface shadow-xl py-1.5 z-50"
                   >
                     <div className="px-3.5 py-2 border-b border-line/60">
-                      <p className="text-xs font-semibold text-fg truncate">
+                      <p className="text-sm font-semibold text-fg truncate">
                         {displayName}
                       </p>
-                      <p className="text-[11px] text-fg-subtle truncate">
+                      <p className="text-sm text-fg-muted truncate">
                         {user.email}
                       </p>
+                    </div>
+
+                    <div className="flex items-center justify-between border-b border-line/60 px-3.5 py-3">
+                      <span className="text-sm font-medium text-fg-muted">
+                        Cinema Points
+                      </span>
+                      <span className="text-sm font-bold text-fg">0 points</span>
                     </div>
 
                     <Link
@@ -244,24 +251,30 @@ export function Navbar() {
             <div className="pt-4 border-t border-line mt-2 space-y-3">
               {user ? (
                 <>
-                  <div className="flex items-center justify-between px-3 py-2 rounded-control bg-surface border border-line">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-fg min-w-0">
-                      <User className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                      <span className="truncate">{displayName}</span>
+                  <div className="rounded-control bg-surface border border-line px-3 py-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-fg min-w-0">
+                        <User className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                        <span className="truncate">{displayName}</span>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <Link
+                          to={paths.tickets()}
+                          className="text-sm font-medium text-accent hover:underline"
+                        >
+                          My Tickets
+                        </Link>
+                        <Link
+                          to={paths.purchases()}
+                          className="text-sm font-medium text-accent hover:underline"
+                        >
+                          My Purchases
+                        </Link>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <Link
-                        to={paths.tickets()}
-                        className="text-xs font-medium text-accent hover:underline"
-                      >
-                        My Tickets
-                      </Link>
-                      <Link
-                        to={paths.purchases()}
-                        className="text-xs font-medium text-accent hover:underline"
-                      >
-                        My Purchases
-                      </Link>
+                    <div className="mt-2 flex items-center justify-between border-t border-line/60 pt-2 text-sm">
+                      <span className="text-fg-muted">Cinema Points</span>
+                      <span className="font-bold text-fg">0 points</span>
                     </div>
                   </div>
                   <Button

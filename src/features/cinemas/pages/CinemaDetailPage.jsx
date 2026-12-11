@@ -328,7 +328,7 @@ export default function CinemaDetailPage() {
                   name={cinema.name}
                 />
 
-                <p className="text-xs text-fg-muted leading-relaxed">
+                <p className="text-sm text-fg-muted leading-relaxed">
                   {cinema.address}
                 </p>
               </div>
@@ -356,7 +356,7 @@ export default function CinemaDetailPage() {
                         </span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-xs text-fg-subtle">
+                        <span className="text-sm text-fg-muted">
                           {area.region}
                         </span>
                         <ArrowRight

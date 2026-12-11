@@ -24,7 +24,7 @@ export const Chip = React.forwardRef(function Chip(
       disabled={isButton ? disabled : undefined}
       aria-pressed={selected}
       className={cn(
-        "inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-full text-xs font-medium cursor-pointer select-none transition-colors border",
+        "inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-full text-sm font-medium cursor-pointer select-none transition-colors border",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
         selected
           ? "bg-primary border-primary text-fg shadow-sm"

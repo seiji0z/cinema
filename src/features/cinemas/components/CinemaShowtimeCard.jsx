@@ -36,7 +36,7 @@ export function CinemaShowtimeCard({ movie, groups, onSelectSlot }) {
               <h3 className="text-lg font-bold text-fg leading-snug">
                 {movie.title}
               </h3>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
                 {movie.runtimeMinutes && (
                   <div>
                     <span className="block text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">
@@ -48,11 +48,13 @@ export function CinemaShowtimeCard({ movie, groups, onSelectSlot }) {
                   </div>
                 )}
                 <div>
-                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">
-                    Genre
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-fg-subtle">
+                    {movie.genres.includes("Concert") ? "Event type" : "Genre"}
                   </span>
                   <span className="text-fg-muted font-medium">
-                    {movie.genres.slice(0, 2).join(", ")}
+                    {movie.genres.includes("Concert")
+                      ? "Concert"
+                      : movie.genres.slice(0, 2).join(", ")}
                   </span>
                 </div>
               </div>

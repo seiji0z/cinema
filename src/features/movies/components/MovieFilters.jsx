@@ -9,6 +9,8 @@ import { GENRES, RATINGS } from "@/lib/constants.js";
  *   onGenreChange: (genre: string | null) => void,
  *   selectedRating: string | null,
  *   onRatingChange: (rating: string | null) => void,
+ *   selectedCategory: "movie" | "concert" | null,
+ *   onCategoryChange: (category: "movie" | "concert" | null) => void,
  * }} props
  */
 export function MovieFilters({
@@ -16,34 +18,71 @@ export function MovieFilters({
   onGenreChange,
   selectedRating,
   onRatingChange,
+  selectedCategory,
+  onCategoryChange,
 }) {
   return (
     <div className="bg-surface border border-line rounded-control p-4 md:p-5 space-y-4">
-      {/* Genre row */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pb-4 border-b border-line">
         <span className="text-sm text-fg-muted font-medium w-20 shrink-0">
-          Genre
+          Category
         </span>
-        <ChipGroup aria-label="Filter by genre" className="flex-1 min-w-0">
+        <ChipGroup aria-label="Filter by category" className="flex-1 min-w-0">
           <Chip
-            selected={selectedGenre === null}
-            onClick={() => onGenreChange(null)}
+            selected={selectedCategory === null}
+            onClick={() => onCategoryChange(null)}
           >
-            All genres
+            All titles
           </Chip>
-          {GENRES.map((genre) => (
-            <Chip
-              key={genre}
-              selected={selectedGenre === genre}
-              onClick={() =>
-                onGenreChange(selectedGenre === genre ? null : genre)
-              }
-            >
-              {genre}
-            </Chip>
-          ))}
+          <Chip
+            selected={selectedCategory === "movie"}
+            onClick={() => {
+              onCategoryChange(selectedCategory === "movie" ? null : "movie");
+              onGenreChange(null);
+            }}
+          >
+            Movies
+          </Chip>
+          <Chip
+            selected={selectedCategory === "concert"}
+            onClick={() => {
+              onCategoryChange(
+                selectedCategory === "concert" ? null : "concert"
+              );
+              onGenreChange(null);
+            }}
+          >
+            Concerts
+          </Chip>
         </ChipGroup>
       </div>
+
+      {selectedCategory !== "concert" && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pb-4 border-b border-line">
+          <span className="text-sm text-fg-muted font-medium w-20 shrink-0">
+            Genre
+          </span>
+          <ChipGroup aria-label="Filter by genre" className="flex-1 min-w-0">
+            <Chip
+              selected={selectedGenre === null}
+              onClick={() => onGenreChange(null)}
+            >
+              All genres
+            </Chip>
+            {GENRES.map((genre) => (
+              <Chip
+                key={genre}
+                selected={selectedGenre === genre}
+                onClick={() =>
+                  onGenreChange(selectedGenre === genre ? null : genre)
+                }
+              >
+                {genre}
+              </Chip>
+            ))}
+          </ChipGroup>
+        </div>
+      )}
 
       {/* Age rating row */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-0.5">

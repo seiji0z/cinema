@@ -93,7 +93,7 @@ export function CinemaLocatorPanel({
           </Button>
 
           {locationStatus === "granted" && (
-            <p className="text-xs text-success font-medium flex items-center gap-1.5">
+            <p className="text-sm text-success font-medium flex items-center gap-1.5">
               <LocateFixed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Sorted by nearest to your location</span>
             </p>
@@ -102,7 +102,7 @@ export function CinemaLocatorPanel({
           {isLocationError && locationError && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-control border border-warning/40 bg-warning/10 p-2.5 text-xs text-fg"
+              className="flex items-start gap-2 rounded-control border border-warning/40 bg-warning/10 p-2.5 text-sm text-fg"
             >
               <AlertCircle
                 className="w-4 h-4 text-warning shrink-0 mt-0.5"
@@ -116,7 +116,7 @@ export function CinemaLocatorPanel({
         {/* Divider */}
         <div className="relative flex items-center">
           <div className="flex-1 border-t border-line" />
-          <span className="px-3 text-xs text-fg-subtle">or search for a place</span>
+          <span className="px-3 text-sm text-fg-muted">or search for a place</span>
           <div className="flex-1 border-t border-line" />
         </div>
 
@@ -150,13 +150,13 @@ export function CinemaLocatorPanel({
         {!isFiltering ? (
           <div className="space-y-2.5 flex-1 min-h-0">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold text-fg-muted">
+              <p className="text-sm font-semibold text-fg-muted">
                 Explore by area
               </p>
               <button
                 type="button"
                 onClick={() => onToggleShowAll(true)}
-                className="text-xs font-medium text-accent hover:underline cursor-pointer"
+                className="text-sm font-medium text-accent hover:underline cursor-pointer"
               >
                 View all ({totalCount})
               </button>
@@ -183,7 +183,7 @@ export function CinemaLocatorPanel({
                     </span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-xs text-fg-subtle">{area.region}</span>
+                    <span className="text-sm text-fg-muted">{area.region}</span>
                     <ArrowRight
                       className="w-3.5 h-3.5 text-fg-muted"
                       aria-hidden="true"
@@ -196,13 +196,13 @@ export function CinemaLocatorPanel({
         ) : (
           <div className="flex flex-col min-h-0 flex-1 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-fg-muted">
+              <p className="text-sm font-semibold text-fg-muted">
                 {cinemas.length} {cinemas.length === 1 ? "cinema" : "cinemas"} found
               </p>
               <button
                 type="button"
                 onClick={onClearFilters}
-                className="text-xs font-medium text-accent hover:underline cursor-pointer"
+                className="text-sm font-medium text-accent hover:underline cursor-pointer"
               >
                 Back to areas
               </button>
@@ -254,7 +254,7 @@ export function CinemaLocatorPanel({
                                 </span>
                               )}
                           </div>
-                          <p className="text-xs text-fg-muted truncate mt-0.5">
+                          <p className="text-sm text-fg-muted truncate mt-0.5">
                             {cinema.area} · {cinema.region}
                           </p>
                           <div className="flex flex-wrap gap-1 mt-2">
@@ -288,7 +288,7 @@ export function CinemaLocatorPanel({
       </div>
 
       {/* Privacy note near location control */}
-      <p className="pt-4 mt-4 border-t border-line/60 text-xs text-fg-subtle flex items-center gap-2 shrink-0">
+      <p className="pt-4 mt-4 border-t border-line/60 text-sm text-fg-muted flex items-center gap-2 shrink-0">
         <LocateFixed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>Your location is only used to find cinemas.</span>
       </p>

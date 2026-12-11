@@ -1,5 +1,7 @@
 @theme {
     --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.5rem;
 
     --color-canvas: #0d1523;
     /* page background */
@@ -21,7 +23,7 @@
     /* eyebrow labels, links, "Show" */
     --color-fg-muted: #a3aec2;
     /* secondary text */
-    --color-fg-subtle: #6b7a93;
+    --color-fg-subtle: #8a9ab2;
     /* placeholders, captions */
     --color-success: #34d399;
     /* "Available", confirmed check */

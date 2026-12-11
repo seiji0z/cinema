@@ -15,7 +15,7 @@ Tokens defined in `src/styles/theme.css`. Dark theme only.
 | `accent` | `--color-accent` | `#6EA0F7` | Eyebrow labels, focus rings, links |
 | `fg` | `--color-fg` | `#FFFFFF` | Primary text |
 | `fg-muted` | `--color-fg-muted` | `#A3AEC2` | Secondary text |
-| `fg-subtle` | `--color-fg-subtle` | `#6B7A93` | Placeholders, captions |
+| `fg-subtle` | `--color-fg-subtle` | `#8A9AB2` | Placeholders, captions (accessible contrast on dark surfaces) |
 | `success` | `--color-success` | `#34D399` | Available seats, confirmed checks |
 | `warning` | `--color-warning` | `#F5B544` | "Few seats left" warnings |
 | `danger` | `--color-danger` | `#EF4444` | Errors, occupied seats, map pins |
@@ -27,5 +27,6 @@ Tokens defined in `src/styles/theme.css`. Dark theme only.
 | Token | CSS Variable | Value | Description |
 |---|---|---|---|
 | `font-sans` | `--font-sans` | `"Inter Variable", ...` | Self-hosted Inter font |
+| `text-sm` | `--text-sm` | `1rem` (16px) | Readable body text and controls |
 | `radius-control`| `--radius-control` | `0.5rem` (8px) | Buttons, inputs, standard cards |
 | `radius-panel` | `--radius-panel` | `0.75rem` (12px) | Large modal / dialog panels |

@@ -25,6 +25,7 @@ export default function MoviesPage() {
   const [activeTab, setActiveTab] = useState("now");
 
   /* Filter state */
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedGenre, setSelectedGenre] = useState(null);
   const [selectedRating, setSelectedRating] = useState(null);
   const [sortBy, setSortBy] = useState("featured");
@@ -60,6 +61,13 @@ export default function MoviesPage() {
       results = fuse.search(searchQuery.trim()).map((r) => r.item);
     }
 
+    if (selectedCategory) {
+      results = results.filter((movie) => {
+        const isConcert = movie.genres.includes("Concert");
+        return selectedCategory === "concert" ? isConcert : !isConcert;
+      });
+    }
+
     /* Genre filter */
     if (selectedGenre) {
       results = results.filter((m) => m.genres.includes(selectedGenre));
@@ -72,11 +80,12 @@ export default function MoviesPage() {
 
     /* Sort — only "featured" exists; data order IS featured order */
     return results;
-  }, [movies, searchQuery, fuse, selectedGenre, selectedRating]);
+  }, [movies, searchQuery, fuse, selectedCategory, selectedGenre, selectedRating]);
 
   /* When switching tabs, reset filters */
   function handleTabChange(tab) {
     setActiveTab(tab);
+    setSelectedCategory(null);
     setSelectedGenre(null);
     setSelectedRating(null);
     setSearchInput("");
@@ -177,15 +186,19 @@ export default function MoviesPage() {
         onGenreChange={setSelectedGenre}
         selectedRating={selectedRating}
         onRatingChange={setSelectedRating}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
       />
 
       {/* ── Results bar ───────────────────────────────────────── */}
       {!loading && !error && (
         <div className="flex items-center justify-between gap-4">
           <p className="text-sm">
-            <span className="font-semibold text-fg">{filtered.length} movies</span>
+            <span className="font-semibold text-fg">
+              {filtered.length} {filtered.length === 1 ? "title" : "titles"}
+            </span>
             <span className="text-fg-muted ml-3">
-              Find a film. Make a night of it.
+              Find something to see. Make a night of it.
             </span>
           </p>
 
@@ -243,17 +256,18 @@ export default function MoviesPage() {
           <EmptyState
             title="No movies found"
             description={
-              searchQuery || selectedGenre || selectedRating
+              searchQuery || selectedCategory || selectedGenre || selectedRating
                 ? "Try adjusting your filters or search term."
                 : "Check back later for new releases."
             }
             action={
-              searchQuery || selectedGenre || selectedRating ? (
+              searchQuery || selectedCategory || selectedGenre || selectedRating ? (
                 <Button
                   variant="secondary"
                   size="md"
                   onClick={() => {
                     setSearchInput("");
+                    setSelectedCategory(null);
                     setSelectedGenre(null);
                     setSelectedRating(null);
                   }}
